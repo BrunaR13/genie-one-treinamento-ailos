@@ -4,7 +4,16 @@ Material de apoio do **Treinamento 1**: público consumidor, sem SQL, 2h15, perf
 
 > **Regra de ouro:** o Genie One ajuda a explorar e levantar hipóteses. Número para relatório, apresentação executiva ou decisão de negócio precisa ser validado por um analista de dados.
 
-## Conteúdo
+## Duas versões
+
+| Versão | Quando usar | Onde |
+|---|---|---|
+| **1 · Dados fictícios** | Hands-on num Genie Agent de treinamento, com dados gerados (gabarito pronto) | raiz deste repositório |
+| **2 · Dados reais** *(rascunho)* | Hands-on nos Genie Agents já disponíveis no ambiente da Ailos | [`versao-dados-reais/`](versao-dados-reais/README.md) |
+
+A versão 2 contém só os materiais que mudam. Ainda depende de confirmação com a Ailos (agents, cooperativa, definições).
+
+## Conteúdo (versão 1 · dados fictícios)
 
 | Público | Material | Arquivo |
 |---|---|---|

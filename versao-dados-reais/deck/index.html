@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genie One para Usuários de Negócio · Ailos · dados reais</title>
+<style>
+  :root{
+    --navy:#1B3139; --navy-2:#0F2229; --lava:#FF3621; --lava-soft:#FFE3DE;
+    --oat:#F9F7F4; --oat-2:#EEEDE9; --ink:#1B3139; --muted:#5A6F77;
+    --green:#00A972; --green-soft:#DDF4EA; --amber:#FFAB00; --amber-soft:#FFF3D6;
+    --w:1280px; --h:720px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b161a;font-family:"DM Sans","Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #deck{width:var(--w);height:var(--h);position:relative;transform-origin:center center}
+  section.slide{position:absolute;inset:0;background:var(--oat);padding:64px 80px 72px;display:none;flex-direction:column;overflow:hidden;border-radius:6px}
+  section.slide.active{display:flex}
+  section.dark{background:var(--navy);color:#fff}
+  section.lava{background:var(--lava);color:#fff}
+  .eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lava);margin-bottom:14px}
+  .dark .eyebrow{color:#FF8A75}
+  .lava .eyebrow{color:#fff;opacity:.85}
+  h1{font-size:60px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+  h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin-bottom:28px}
+  h3{font-size:22px;font-weight:700;margin-bottom:8px}
+  p,li{font-size:22px;line-height:1.45}
+  .sub{font-size:24px;color:var(--muted);max-width:900px;margin-top:20px}
+  .dark .sub{color:#C9D3D6}
+  ul.b{list-style:none;display:flex;flex-direction:column;gap:14px}
+  ul.b li{padding-left:30px;position:relative}
+  ul.b li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:2px;background:var(--lava)}
+  .accent{color:var(--lava)}
+  .dark .accent{color:#FF8A75}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border-radius:10px;padding:24px 26px;border:1px solid var(--oat-2)}
+  .dark .card{background:#24414B;border-color:#2F525D}
+  .card p,.card li{font-size:19px}
+  .card.good{border-top:6px solid var(--green)}
+  .card.bad{border-top:6px solid var(--lava)}
+  .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+  .tag.good{background:var(--green-soft);color:#006B48}
+  .tag.bad{background:var(--lava-soft);color:#B3200F}
+  .golden{margin-top:auto;background:var(--navy);color:#fff;border-left:10px solid var(--lava);padding:28px 34px;border-radius:8px}
+  .golden .k{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A75;font-weight:700;margin-bottom:8px}
+  .golden p{font-size:28px;line-height:1.35;font-weight:600}
+  .bigquote{font-size:44px;line-height:1.25;font-weight:700;max-width:1050px}
+  table.t{width:100%;border-collapse:collapse;font-size:20px;background:#fff;border-radius:10px;overflow:hidden}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+  table.t td{padding:12px 16px;border-bottom:1px solid var(--oat-2);vertical-align:top}
+  table.t td:first-child{font-weight:700;white-space:nowrap}
+  .formula{display:flex;gap:10px;margin:6px 0 26px}
+  .formula div{flex:1;background:var(--navy);color:#fff;border-radius:8px;padding:16px 10px;text-align:center;font-weight:700;font-size:20px}
+  .formula div span{display:block;font-size:14px;font-weight:500;color:#C9D3D6;margin-top:4px}
+  .formula div:nth-child(odd){background:var(--lava)}
+  .formula div:nth-child(odd) span{color:#FFE3DE}
+  .q{font-style:italic;background:#fff;border:1px solid var(--oat-2);border-radius:8px;padding:14px 18px;font-size:20px;line-height:1.4}
+  .q.bad{border-left:6px solid var(--lava)}
+  .q.good{border-left:6px solid var(--green)}
+  .dark .q{background:#24414B;border-color:#2F525D;color:#fff}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:14px}
+  .steps li{list-style:none;counter-increment:s;padding-left:58px;position:relative;min-height:42px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--lava);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .agenda td{font-size:19px;padding:9px 14px}
+  .agenda tr.brk td{background:var(--oat-2);color:var(--muted)}
+  .pendente{background:var(--amber-soft);border:1px dashed var(--amber);border-radius:4px;padding:0 6px;color:#7A5200;font-weight:600}
+  .dark .pendente{background:#4A3A10;color:#FFD87A;border-color:#FFAB00}
+  .mission{display:flex;gap:14px;flex-direction:column}
+  .mission .row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+  .mission .lbl{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding-top:16px}
+  .timer{position:absolute;top:58px;right:80px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;padding:8px 16px;border-radius:30px}
+  .dark .timer{background:var(--lava)}
+  .footer{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted);letter-spacing:.04em}
+  .dark .footer,.lava .footer{color:#9FB2B8}
+  .lava .footer{color:#FFE3DE}
+  .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--lava);transition:width .25s}
+  .dark .bar{background:#FF8A75}
+  aside.notes{display:none}
+  #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#111;color:#eee;font-size:17px;line-height:1.5;padding:16px 26px;border-top:3px solid var(--lava);display:none;z-index:10}
+  #notes.on{display:block}
+  #notes b{color:#FF8A75}
+  #help{position:fixed;right:14px;bottom:10px;color:#6c858c;font-size:12px;z-index:5}
+  .two-col-q{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .center{justify-content:center}
+  .small{font-size:18px;color:var(--muted)}
+  .dark .small{color:#9FB2B8}
+  .check li{font-size:24px}
+  .check li b{color:var(--lava)}
+  .chip{display:inline-block;background:var(--navy);color:#fff;border-radius:30px;padding:6px 16px;font-size:18px;font-weight:600;margin:4px 6px 4px 0}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .flow .card{position:relative}
+  .flow .n{font-size:46px;font-weight:800;color:var(--lava);line-height:1}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    #deck{transform:none!important;width:auto;height:auto}
+    section.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border-radius:0}
+    #notes,#help,.bar{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1. Capa -->
+<section class="slide dark">
+  <div class="eyebrow">Treinamento 1 · Usuários de negócio · 2h15</div>
+  <h1>Genie One: pergunte aos dados<br><span class="accent">em linguagem natural</span></h1>
+  <p class="sub">Onde perguntar, como estruturar uma boa pergunta e como interpretar a resposta. Sem SQL e sem programação.</p>
+  <div style="margin-top:auto;display:flex;gap:40px">
+    <div><div class="small">Público</div><p>Cooperativas e Central Ailos</p></div>
+    <div><div class="small">Acesso</div><p>Perfil Consumer</p></div>
+    <div><div class="small">Instrutor(a)</div><p><span class="pendente">[nome]</span></p></div>
+  </div>
+  <aside class="notes">Boas-vindas. Apresentar instrutor(a) e monitor(a). Avisar que ninguém precisa saber SQL. Pedir que todos já abram o Genie One em outra aba e testem o login durante a abertura; quem tiver problema avisa o monitor agora, não no hands-on.</aside>
+</section>
+
+<!-- 2. Regra de ouro (abertura) -->
+<section class="slide lava center">
+  <div class="eyebrow">Antes de tudo · a regra de ouro</div>
+  <p class="bigquote">O Genie One ajuda a <u>explorar</u> e levantar hipóteses.</p>
+  <p class="bigquote" style="margin-top:22px;font-weight:500">Número para relatório, apresentação executiva ou decisão de negócio precisa ser <b>validado por um analista de dados</b>.</p>
+  <aside class="notes">Esta é a mensagem mais importante do dia; ela volta no encerramento. Ler em voz alta, devagar. Dar um exemplo concreto: "se você achar um número interessante aqui, ótimo, mas antes de colocar no slide do comitê, ele passa pelo time de dados".</aside>
+</section>
+
+<!-- 3. Contexto -->
+<section class="slide">
+  <div class="eyebrow">Abertura · 10 min</div>
+  <h2>Por que estamos aqui</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Contexto</h3>
+      <p>Com a migração do Denodo para o Databricks, o Genie One passa a ser a porta de entrada para consumir dados em linguagem natural.</p>
+    </div>
+    <div class="card">
+      <h3>Nomes novos</h3>
+      <p><b>Databricks One</b> agora se chama <b>Genie One</b>.<br><b>Genie Spaces</b> agora se chamam <b>Genie Agents</b>.</p>
+    </div>
+    <div class="card good">
+      <span class="tag good">O treinamento é</span>
+      <p>Explorar dados com perguntas em linguagem natural, conferir a resposta e levar hipóteses ao time de dados.</p>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">O treinamento não é</span>
+      <p>Aprender SQL, construir dashboards ou criar Genie Agents.</p>
+    </div>
+  </div>
+  <aside class="notes">Avisar sobre a mudança de nomes: os participantes vão encontrar "Databricks One" e "Genie Spaces" em materiais antigos e na documentação.</aside>
+</section>
+
+<!-- 4. Objetivos -->
+<section class="slide">
+  <div class="eyebrow">Abertura</div>
+  <h2>Ao final de hoje, você vai saber…</h2>
+  <ol class="steps">
+    <li><p>Acessar o Genie One e encontrar os Genie Agents e dashboards compartilhados com você.</p></li>
+    <li><p>Fazer perguntas claras, com <b>métrica, filtro e período</b> definidos.</p></li>
+    <li><p>Refinar uma resposta com perguntas de continuação na mesma conversa.</p></li>
+    <li><p>Conferir uma resposta: período, filtros, definição usada e fonte citada.</p></li>
+    <li><p>Distinguir <b>exploração</b> (Genie One) de <b>informação oficial</b> (estudo validado).</p></li>
+    <li><p>Levar uma hipótese ao time de dados para validação.</p></li>
+  </ol>
+  <aside class="notes">Não precisa ler tudo; destacar os itens 2, 4 e 5, que são o coração do treinamento.</aside>
+</section>
+
+<!-- 5. Agenda -->
+<section class="slide">
+  <div class="eyebrow">Agenda · 2h15</div>
+  <h2>Como vamos usar o tempo</h2>
+  <table class="t agenda">
+    <tr><th>Horário</th><th>Bloco</th><th>Formato</th></tr>
+    <tr><td>0:00</td><td>Abertura: objetivos e regras do jogo</td><td>Apresentação</td></tr>
+    <tr><td>0:10</td><td>O que é o Genie One e onde perguntar</td><td>Demo ao vivo</td></tr>
+    <tr><td>0:25</td><td>Como o Genie One responde e por que a resposta é exploratória</td><td>Apresentação + demo</td></tr>
+    <tr><td>0:40</td><td>Anatomia de uma boa pergunta</td><td>Exercício em duplas</td></tr>
+    <tr class="brk"><td>1:00</td><td>Intervalo</td><td>10 min</td></tr>
+    <tr><td>1:10</td><td>Hands-on guiado: 4 missões nos Genie Agents da Ailos</td><td>Prática individual</td></tr>
+    <tr><td>1:35</td><td>Indo além: skills e agendamentos</td><td>Demo + mini prática</td></tr>
+    <tr><td>1:45</td><td>Exploração livre: perguntas do seu dia a dia</td><td>Prática individual</td></tr>
+    <tr><td>2:00</td><td>Da hipótese à validação, dúvidas e encerramento</td><td>Discussão</td></tr>
+  </table>
+  <aside class="notes">Combinar as regras: celular no silencioso, dúvidas a qualquer momento, o monitor circula durante as práticas.</aside>
+</section>
+
+<!-- 6. Seção: O que é -->
+<section class="slide dark center">
+  <div class="eyebrow">Bloco 2 · 15 min</div>
+  <h1>O que é o Genie One<br><span class="accent">e onde perguntar</span></h1>
+  <aside class="notes">Transição para a primeira demo.</aside>
+</section>
+
+<!-- 7. O que é -->
+<section class="slide">
+  <div class="eyebrow">Bloco 2</div>
+  <h2>Um ponto único para perguntar sobre dados</h2>
+  <div class="grid3">
+    <div class="card"><h3>Encontra</h3><p>Mostra o que foi compartilhado com você: dashboards, Genie Agents e tabelas.</p></div>
+    <div class="card"><h3>Responde</h3><p>Escolhe o Genie Agent ou o dado mais relevante, gera e executa a consulta.</p></div>
+    <div class="card"><h3>Cita</h3><p>Informa as fontes que usou, para você saber de onde veio o número.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px;border-left:8px solid var(--amber)">
+    <h3>Cada pessoa vê só o que pode ver</h3>
+    <p>As consultas rodam com as <b>suas permissões</b>. Dois colegas podem receber respostas diferentes para a mesma pergunta se tiverem acessos diferentes. Isso é esperado.</p>
+  </div>
+  <aside class="notes">Reforçar o ponto das permissões: evita a desconfiança de "o Genie errou" quando a diferença é de acesso. Com dados reais isso vai acontecer de verdade na turma: colegas de cooperativas diferentes vão ver números diferentes. Antecipar aqui evita a desconfiança. Dados sensíveis aparecem mascarados para quem não tem permissão.</aside>
+</section>
+
+<!-- 8. Demo onde perguntar -->
+<section class="slide">
+  <div class="eyebrow">Demo ao vivo</div>
+  <h2>Vamos abrir juntos</h2>
+  <ol class="steps">
+    <li><p>Acesse o Genie One em <span class="pendente">[endereço oficial definido pela Ailos]</span>.</p></li>
+    <li><p>Veja os ativos compartilhados com você (Genie Agents, dashboards).</p></li>
+    <li><p>Abra o <span class="pendente">[Genie Agent de Cooperados]</span>. Compare: perguntar no chat geral × direto no agent.</p></li>
+    <li><p>Faça a primeira pergunta: <span class="q" style="display:inline-block;padding:4px 12px">Quantos cooperados ativos existem por cooperativa?</span></p></li>
+  </ol>
+  <div class="golden" style="padding:20px 28px">
+    <div class="k">Mensagem-chave</div>
+    <p style="font-size:24px">Comece pelo Genie Agent do seu assunto. Ele tem as definições de negócio da Ailos.</p>
+  </div>
+  <aside class="notes">Fazer a demo com a tela projetada e pedir que todos repitam. Mostrar a mesma pergunta no chat geral e no agent: no agent, a resposta segue as definições cadastradas (ex.: o que é "cooperado ativo"). Usar o número registrado no gabarito da turma (instrutor/gabarito-modelo.md), conferido na véspera com um usuário Consumer. Lembrar que o número projetado é o do <b>seu</b> perfil de acesso.</aside>
+</section>
+
+<!-- 8b. Cuidados com dados reais -->
+<section class="slide">
+  <div class="eyebrow">Bloco 2 · dados reais</div>
+  <h2>Hoje vamos usar <span class="accent">dados reais</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Onde vamos perguntar</h3>
+      <ul class="b">
+        <li><p><span class="pendente">[Genie Agent de Cooperados]</span></p></li>
+        <li><p><span class="pendente">[Genie Agent de Crédito]</span></p></li>
+        <li><p><span class="pendente">[outros agents da turma]</span></p></li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">Cuidados</span>
+      <ul class="b">
+        <li><p>Prefira perguntas <b>agregadas</b> (quantos, quanto, percentual). Evite listar cooperados.</p></li>
+        <li><p>Não copie, fotografe ou compartilhe resultados fora do ambiente.</p></li>
+        <li><p>Seu número pode ser diferente do colega: <b>permissões diferentes</b>.</p></li>
+        <li><p>Os dados se atualizam: o número de hoje pode mudar amanhã.</p></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Slide exclusivo da versão com dados reais. Ler os cuidados com calma: a turma vai trabalhar com informação de cooperados. Se a Ailos tiver uma política de uso de dados (LGPD, classificação da informação), citar aqui: <span class="pendente">[política da Ailos]</span>. Na demo projetada, faça apenas perguntas agregadas.</aside>
+</section>
+
+<!-- 9. Seção: como responde -->
+<section class="slide dark center">
+  <div class="eyebrow">Bloco 3 · 15 min</div>
+  <h1>Como o Genie One responde<br><span class="accent">e por que é exploratório</span></h1>
+</section>
+
+<!-- 10. Como ler uma resposta -->
+<section class="slide">
+  <div class="eyebrow">Bloco 3</div>
+  <h2>Como ler uma resposta</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · Resultado</h3><p>Texto com a resposta, tabela com os números e, quando faz sentido, um gráfico.</p></div>
+    <div class="card"><h3>2 · Fontes citadas</h3><p>De qual Genie Agent ou tabela veio o número.</p></div>
+    <div class="card"><h3>3 · Premissas</h3><p>Período, filtros e definições que o Genie One adotou para responder.</p></div>
+  </div>
+  <p class="sub" style="margin-top:34px">Leia sempre as <b>três partes</b>. O número sozinho não basta: as premissas dizem se ele responde mesmo à sua pergunta.</p>
+  <aside class="notes">Demo: abrir a resposta da pergunta anterior e apontar cada uma das três partes na tela. Mostrar onde ficam as fontes citadas.</aside>
+</section>
+
+<!-- 11. Por que exploratório -->
+<section class="slide">
+  <div class="eyebrow">Bloco 3</div>
+  <h2>Por que a resposta é <span class="accent">exploratória</span></h2>
+  <ul class="b">
+    <li><p><b>Ele interpreta a pergunta</b>, e a interpretação pode não ser a que você queria. "Ativo" pode ter mais de uma definição.</p></li>
+    <li><p><b>A mesma pergunta pode gerar respostas um pouco diferentes</b> em momentos diferentes.</p></li>
+    <li><p><b>O dado tem regras que a pergunta não deixou explícitas</b>: cooperados desligados, data de referência, cartões bloqueados…</p></li>
+  </ul>
+  <div class="card" style="margin-top:30px">
+    <p class="small" style="margin-bottom:8px">Exemplo</p>
+    <p>"Qual o percentual de inadimplentes?" pode ser calculado <b>sobre todos os cooperados ativos</b> ou <b>só sobre quem tem crédito</b>, com atraso acima de 15 ou de 90 dias. Todos os números estão "certos"; a pergunta é que estava incompleta.</p>
+  </div>
+  <aside class="notes">Esse exemplo será refeito na Missão 2 com os dados reais. Se já tiver os números do gabarito da turma, pode citá-los aqui.</aside>
+</section>
+
+<!-- 12. Quando usar -->
+<section class="slide">
+  <div class="eyebrow">Bloco 3</div>
+  <h2>Quando usar e quando não usar</h2>
+  <div class="grid2">
+    <div class="card good">
+      <span class="tag good">Use o Genie One para…</span>
+      <ul class="b">
+        <li><p>Ter uma ordem de grandeza rápida</p></li>
+        <li><p>Investigar uma possível tendência</p></li>
+        <li><p>Formular hipóteses e perguntas melhores</p></li>
+        <li><p>Preparar uma conversa com o time de dados</p></li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">Não use a resposta diretamente para…</span>
+      <ul class="b">
+        <li><p>Relatórios oficiais e regulatórios</p></li>
+        <li><p>Apresentações executivas</p></li>
+        <li><p>Metas, remuneração ou decisões de crédito</p></li>
+        <li><p>Comunicação externa a cooperados ou órgãos</p></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Perguntar à turma: "alguém já teve um caso em que um número errado foi parar numa apresentação?". Rende boas histórias e fixa a mensagem.</aside>
+</section>
+
+<!-- 13. Seção: anatomia -->
+<section class="slide dark center">
+  <div class="eyebrow">Bloco 4 · 20 min</div>
+  <h1>Anatomia de uma<br><span class="accent">boa pergunta</span></h1>
+</section>
+
+<!-- 14. Fórmula -->
+<section class="slide">
+  <div class="eyebrow">Bloco 4</div>
+  <h2>A fórmula</h2>
+  <div class="formula">
+    <div>O QUÊ<span>métrica</span></div>
+    <div>DE QUEM<span>filtro</span></div>
+    <div>ONDE<span>recorte</span></div>
+    <div>QUANDO<span>período</span></div>
+    <div>COMO MOSTRAR<span>formato</span></div>
+  </div>
+  <table class="t">
+    <tr><th>Elemento</th><th>Pergunta-guia</th><th>Exemplo</th></tr>
+    <tr><td>O quê</td><td>O que quero contar ou medir?</td><td>quantidade de cooperados admitidos</td></tr>
+    <tr><td>De quem</td><td>Qual grupo?</td><td>cooperados pessoa física</td></tr>
+    <tr><td>Onde</td><td>Qual cooperativa, posto ou região?</td><td><span class="pendente">[Cooperativa X]</span></td></tr>
+    <tr><td>Quando</td><td>Qual período, com datas explícitas?</td><td>de 01/08/2026 a 31/12/2026</td></tr>
+    <tr><td>Como mostrar</td><td>Número, tabela, por mês, gráfico?</td><td>por mês, em gráfico de barras</td></tr>
+  </table>
+  <aside class="notes">Montar a pergunta completa em voz alta: "Quantos cooperados pessoa física foram admitidos na [Cooperativa X] entre 01/08/2026 e 31/12/2026? Mostre por mês em gráfico de barras."</aside>
+</section>
+
+<!-- 15. Boas práticas -->
+<section class="slide">
+  <div class="eyebrow">Bloco 4</div>
+  <h2>Boas práticas</h2>
+  <ul class="b">
+    <li><p>Use <b>datas explícitas</b> em vez de "recentemente" ou "este ano".</p></li>
+    <li><p>Use o <b>nome exato</b> da cooperativa, como aparece nos sistemas.</p></li>
+    <li><p><b>Uma pergunta por vez.</b> Depois refine na mesma conversa: "e por posto?", "e em percentual?".</p></li>
+    <li><p>Em conceitos de negócio, <b>pergunte qual definição foi usada</b>: "como você definiu inadimplente?".</p></li>
+    <li><p>Se a resposta não fizer sentido, <b>reformule</b>. Não aceite o primeiro número sem conferir.</p></li>
+  </ul>
+  <aside class="notes">Reforçar o "uma pergunta por vez": perguntas compostas aumentam a chance de interpretação errada.</aside>
+</section>
+
+<!-- 16. Exercício antes e depois -->
+<section class="slide">
+  <div class="eyebrow">Exercício em duplas · 10 min</div>
+  <div class="timer">10 min</div>
+  <h2>Antes e depois</h2>
+  <p class="small" style="margin-bottom:18px">Reescreva as perguntas vagas usando a fórmula. Depois teste no Genie Agent.</p>
+  <div class="two-col-q">
+    <div class="q bad">Quantos cooperados entraram?</div>
+    <div class="q bad">Como está a inadimplência?</div>
+    <div class="q bad">Os novos têm cartão?</div>
+    <div class="q bad">Os cooperados estão crescendo?</div>
+    <div class="q bad">Quem usa mais crédito?</div>
+    <div class="q bad">Tem muito cartão bloqueado?</div>
+  </div>
+  <aside class="notes">Deixar 6 a 7 minutos para as duplas reescreverem e 3 minutos para 2 ou 3 duplas lerem a versão delas. Próximo slide tem uma sugestão de resposta para as 4 primeiras.</aside>
+</section>
+
+<!-- 17. Antes e depois respostas -->
+<section class="slide">
+  <div class="eyebrow">Exercício · uma sugestão de resposta</div>
+  <h2>Antes e depois</h2>
+  <table class="t">
+    <tr><th>Pergunta vaga</th><th>Pergunta bem estruturada</th></tr>
+    <tr><td>Quantos cooperados entraram?</td><td>Quantos cooperados foram admitidos entre 01/08/2026 e 31/12/2026 na <span class="pendente">[Cooperativa X]</span>? Mostre por mês.</td></tr>
+    <tr><td>Como está a inadimplência?</td><td>Qual o percentual de cooperados inadimplentes na <span class="pendente">[Cooperativa X]</span> no último fechamento mensal? Qual definição de inadimplente você usou?</td></tr>
+    <tr><td>Os novos têm cartão?</td><td>Dos cooperados admitidos nos últimos 90 dias, quantos possuem cartão ativo? Qual percentual isso representa?</td></tr>
+    <tr><td>Estão crescendo?</td><td>Mostre em gráfico de linha a quantidade de cooperados ativos no fim de cada mês de 2026.</td></tr>
+  </table>
+  <aside class="notes">Não existe uma única resposta certa. O importante é ter os elementos da fórmula.</aside>
+</section>
+
+<!-- 18. Intervalo -->
+<section class="slide dark center">
+  <div class="eyebrow">1:00 – 1:10</div>
+  <h1>Intervalo · <span class="accent">10 min</span></h1>
+  <p class="sub">Na volta: hands-on. Deixe o <span class="pendente">[Genie Agent de Cooperados]</span> aberto.</p>
+</section>
+
+<!-- 19. Hands-on intro + checklist -->
+<section class="slide">
+  <div class="eyebrow">Bloco 5 · Hands-on guiado · 25 min</div>
+  <h2>4 missões: pergunte, <span class="accent">confira</span> e refine</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin-bottom:16px">Use o roteiro impresso ou o link do material. São os <b>dados reais</b> da Ailos: siga os cuidados do slide anterior.</p>
+      <span class="chip">1 · Admissões</span><span class="chip">2 · Inadimplência</span><br><span class="chip">3 · Cartão entre novos</span><span class="chip">4 · Evolução de ativos</span>
+    </div>
+    <div class="card">
+      <h3>Checklist de conferência</h3>
+      <ol class="steps check" style="gap:8px">
+        <li><p style="font-size:19px">O <b>período</b> é o que eu pedi?</p></li>
+        <li><p style="font-size:19px">Os <b>filtros</b> estão certos?</p></li>
+        <li><p style="font-size:19px">Qual <b>definição</b> foi usada?</p></li>
+        <li><p style="font-size:19px">De qual <b>fonte</b> veio o número?</p></li>
+        <li><p style="font-size:19px">O número <b>faz sentido</b>?</p></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">Projetar cada missão enquanto a turma executa. O monitor circula. Gabarito da turma em instrutor/gabarito-modelo.md, preenchido na véspera. Os números podem variar entre participantes por permissão e por atualização dos dados. Se alguém terminar antes, sugerir as perguntas extras do banco de perguntas.</aside>
+</section>
+
+<!-- 20. Missão 1 -->
+<section class="slide">
+  <div class="eyebrow">Missão 1 · Admissões no período</div>
+  <div class="timer">6 min</div>
+  <h2>Quantos entraram?</h2>
+  <div class="mission">
+    <div class="row"><div class="lbl">Pergunta</div><div class="q good">Quantos cooperados foram admitidos entre agosto e dezembro de 2026 na <span class="pendente">[Cooperativa X]</span>?</div></div>
+    <div class="row"><div class="lbl">Refine</div><div class="q">Mostre por mês.</div></div>
+    <div class="row"><div class="lbl">Confira</div><div class="card"><p>O período foi mesmo de 01/08 a 31/12? A cooperativa filtrada é a certa? Contou os que já foram desligados?</p></div></div>
+  </div>
+  <aside class="notes">Onde: <span class="pendente">[Genie Agent de Cooperados]</span>. Gabarito: ver gabarito-modelo.md. Variações esperadas: excluir desligados depois da admissão; contar só PF; participantes de outra cooperativa que não enxergam a [Cooperativa X] (nesse caso, peça que usem a própria cooperativa). Ninguém errou, as premissas são diferentes.</aside>
+</section>
+
+<!-- 21. Missão 2 -->
+<section class="slide">
+  <div class="eyebrow">Missão 2 · Inadimplência</div>
+  <div class="timer">6 min</div>
+  <h2>O que é "inadimplente"? E "atualmente"?</h2>
+  <div class="mission">
+    <div class="row"><div class="lbl">Pergunta</div><div class="q good">Qual o percentual de cooperados inadimplentes atualmente?</div></div>
+    <div class="row"><div class="lbl">Refine</div><div class="q">Qual definição de inadimplente você usou? Qual é a data de referência?</div></div>
+    <div class="row"><div class="lbl">Discuta</div><div class="card"><p>Por que "atualmente" e "inadimplente" precisam de definição clara? Compare com o colega ao lado.</p></div></div>
+  </div>
+  <aside class="notes">Onde: <span class="pendente">[Genie Agent de Crédito]</span>. Gabarito: ver gabarito-modelo.md (percentual sobre ativos, sobre tomadores e por saldo). "Atualmente" = último fechamento disponível, que provavelmente não é hoje. Comparar com a definição oficial da Ailos, que deve estar nas instruções do agent.</aside>
+</section>
+
+<!-- 22. Missão 3 -->
+<section class="slide">
+  <div class="eyebrow">Missão 3 · Cartão ativo entre novos cooperados</div>
+  <div class="timer">6 min</div>
+  <h2>Os novos cooperados têm cartão?</h2>
+  <div class="mission">
+    <div class="row"><div class="lbl">Pergunta</div><div class="q good">Dos cooperados admitidos nos últimos 90 dias, quantos possuem cartão ativo?</div></div>
+    <div class="row"><div class="lbl">Refine</div><div class="q">Qual percentual isso representa sobre o total admitido no período?</div></div>
+    <div class="row"><div class="lbl">Confira</div><div class="card"><p>Como os 90 dias foram contados (a partir de quando)? O que é "cartão ativo": situação ativa, ou com uso recente?</p></div></div>
+  </div>
+  <aside class="notes">Esta missão cruza cadastro e cartões. Rodar no Genie Agent que tiver as duas coisas; se nenhum tiver, usar o chat geral do Genie One e mostrar quais fontes ele citou. Gabarito: gabarito-modelo.md. Conferir se os 90 dias foram contados a partir de hoje ou da última data com dados.</aside>
+</section>
+
+<!-- 23. Missão 4 -->
+<section class="slide">
+  <div class="eyebrow">Missão 4 · Evolução de cooperados ativos</div>
+  <div class="timer">7 min</div>
+  <h2>Estamos crescendo?</h2>
+  <div class="mission">
+    <div class="row"><div class="lbl">Pergunta</div><div class="q good">Qual a evolução da quantidade de cooperados ativos nos últimos 12 meses?</div></div>
+    <div class="row"><div class="lbl">Refine</div><div class="q">Mostre em gráfico de linha, com o valor do fim de cada mês.</div></div>
+    <div class="row"><div class="lbl">Hipótese</div><div class="card"><p>Que tendência você observa? <b>Que pergunta você levaria ao analista</b> para confirmar?</p></div></div>
+  </div>
+  <aside class="notes">Onde: <span class="pendente">[Genie Agent de Cooperados]</span>. Gabarito: gabarito-modelo.md. Com dados reais, a tendência pode ser qualquer uma: o importante é a turma formular a pergunta para o analista. Isso conecta com o Bloco 7.</aside>
+</section>
+
+<!-- 24. Seção indo além -->
+<section class="slide dark center">
+  <div class="eyebrow">Bloco 5b · 10 min</div>
+  <h1>Indo além:<br><span class="accent">skills e agendamentos</span></h1>
+</section>
+
+<!-- 25. Skills -->
+<section class="slide">
+  <div class="eyebrow">Skills · perguntar sempre do mesmo jeito</div>
+  <h2>Skills</h2>
+  <div class="grid2">
+    <div>
+      <ul class="b">
+        <li><p>Uma skill guarda instruções que o Genie One usa no chat.</p></li>
+        <li><p>É ativada sozinha quando é relevante, ou chamada digitando <b>/</b> + o nome.</p></li>
+        <li><p>Por padrão é pessoal, mas pode ser <b>compartilhada</b>. Quem recebe instala e usa.</p></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Na Ailos</h3>
+      <p>O time de dados publica <b>/explorar-cooperados</b> com as definições de negócio, o formato padrão da resposta e o lembrete de caráter exploratório.</p>
+      <p style="margin-top:12px">Você só <b>instala e usa</b>.</p>
+      <div class="q" style="margin-top:16px;font-size:18px">/explorar-cooperados Quantos cooperados foram admitidos em novembro de 2026 na <span class="pendente">[Cooperativa X]</span>?</div>
+    </div>
+  </div>
+  <aside class="notes">Demo: instalar a skill compartilhada e rodar uma pergunta do hands-on com ela. Mostrar que a resposta já vem com definição, data de referência e aviso exploratório. Se o perfil Consumer não permitir instalar skills: <span class="pendente">confirmar antes</span>, só demonstrar.</aside>
+</section>
+
+<!-- 26. Agendamentos -->
+<section class="slide">
+  <div class="eyebrow">Agendamentos · a mesma análise com frequência</div>
+  <h2>Agendamentos</h2>
+  <div class="grid2">
+    <div>
+      <ul class="b">
+        <li><p>Roda uma pergunta automaticamente no horário definido.</p></li>
+        <li><p>Publica o resultado numa conversa e envia <b>e-mail</b> com resultado, gráficos e PDF.</p></li>
+        <li><p>Você pode ver, editar, excluir e rodar na hora.</p></li>
+      </ul>
+      <div class="q" style="margin-top:22px;font-size:18px">Toda segunda-feira às 8h, me mostre quantos cooperados foram admitidos na semana anterior na <span class="pendente">[Cooperativa X]</span>, comparando com a semana anterior a ela.</div>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">Cuidado</span>
+      <p style="font-size:22px">Chegar por e-mail, com PDF e toda semana <b>parece oficial, mas não é</b>.</p>
+      <p style="margin-top:12px">Continua sendo resposta exploratória. Serve para acompanhar um indicador e perceber mudanças, <b>não</b> para ser repassado como relatório.</p>
+    </div>
+  </div>
+  <aside class="notes">Mini prática opcional, se o perfil permitir: criar o agendamento e clicar em "rodar agora". Lembrar a política de uso da Ailos: <span class="pendente">quem pode criar, quais temas, se pode encaminhar o e-mail</span>. Agendamentos também contam no uso do Genie.</aside>
+</section>
+
+<!-- 27. Exploração livre -->
+<section class="slide">
+  <div class="eyebrow">Bloco 6 · 15 min</div>
+  <div class="timer">15 min</div>
+  <h2>Agora é com os <span class="accent">seus</span> dados</h2>
+  <ol class="steps">
+    <li><p>Faça 2 ou 3 perguntas do seu dia a dia, no Genie Agent do seu assunto ou no chat geral.</p></li>
+    <li><p>Use a fórmula: <b>o quê + de quem + onde + quando + como mostrar</b>.</p></li>
+    <li><p>Confira com o checklist e refine pelo menos uma vez.</p></li>
+    <li><p>Anote a melhor pergunta: no fim, 2 ou 3 voluntários compartilham o que aprenderam ao refiná-la.</p></li>
+  </ol>
+  <p class="small" style="margin-top:24px">Genie Agents disponíveis para esta turma: <span class="pendente">[lista de agents]</span></p>
+  <aside class="notes">Instrutor e monitor circulam. Anotar perguntas que o Genie One não respondeu bem: elas vão para o time que mantém os Genie Agents.</aside>
+</section>
+
+<!-- 28. Fluxo hipótese -->
+<section class="slide">
+  <div class="eyebrow">Bloco 7 · 15 min</div>
+  <h2>Da hipótese à <span class="accent">validação</span></h2>
+  <div class="flow">
+    <div class="card"><div class="n">1</div><h3>Explore</h3><p>No Genie One, identifique um comportamento ou tendência.</p></div>
+    <div class="card"><div class="n">2</div><h3>Registre</h3><p>Pergunta feita, resposta obtida, data e fonte citada.</p></div>
+    <div class="card"><div class="n">3</div><h3>Encaminhe</h3><p>Ao time de dados, pelo canal <span class="pendente">[canal oficial]</span>.</p></div>
+    <div class="card"><div class="n">4</div><h3>Use o oficial</h3><p>Só o resultado validado vai para relatórios, apresentações e decisões.</p></div>
+  </div>
+  <p class="sub" style="margin-top:30px">Modelo de registro: <b>versao-dados-reais/templates/registro-de-hipotese.md</b> no material de apoio.</p>
+  <aside class="notes">Usar a hipótese da Missão 4 como exemplo e preencher o modelo ao vivo, em 2 minutos.</aside>
+</section>
+
+<!-- 29. Regra de ouro (fechamento) -->
+<section class="slide lava center">
+  <div class="eyebrow">Para levar · a regra de ouro</div>
+  <p class="bigquote">O Genie One ajuda a <u>explorar</u> e levantar hipóteses.</p>
+  <p class="bigquote" style="margin-top:22px;font-weight:500">Número para relatório, apresentação executiva ou decisão de negócio precisa ser <b>validado por um analista de dados</b>.</p>
+</section>
+
+<!-- 30. Encerramento -->
+<section class="slide dark">
+  <div class="eyebrow">Encerramento</div>
+  <h2>Obrigado(a)! Próximos passos</h2>
+  <div class="grid3">
+    <div class="card"><h3>Guia de bolso</h3><p>Onde acessar, fórmula, checklist e regra de ouro em uma página.</p></div>
+    <div class="card"><h3>Pesquisa</h3><p>Responda a pesquisa de satisfação: <span class="pendente">[link]</span>.</p></div>
+    <div class="card"><h3>Perguntas difíceis</h3><p>Conte quais perguntas o Genie One não respondeu bem. Elas ajudam a melhorar os Genie Agents.</p></div>
+  </div>
+  <p class="sub" style="margin-top:34px">Material de apoio: <span class="pendente">[link do repositório / site]</span></p>
+</section>
+
+</div></div>
+<div id="notes"></div>
+<div id="help">← → navegar · N notas · F tela cheia · P imprimir</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('section.slide')];
+  const notes=document.getElementById('notes');
+  const deck=document.getElementById('deck');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  slides.forEach((s,k)=>{
+    const f=document.createElement('div');f.className='footer';
+    f.innerHTML='<span>Genie One · Treinamento usuários de negócio · Ailos · dados reais</span><span>'+(k+1)+' / '+slides.length+'</span>';
+    s.appendChild(f);
+    const b=document.createElement('div');b.className='bar';b.style.width=((k+1)/slides.length*100)+'%';s.appendChild(b);
+  });
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    const a=slides[i].querySelector('aside.notes');
+    notes.innerHTML='<b>Notas · slide '+(i+1)+'</b><br>'+(a?a.innerHTML:'<i>sem notas</i>');
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function fit(){
+    const sc=Math.min(window.innerWidth/1280,(window.innerHeight-(notes.classList.contains('on')?notes.offsetHeight:0))/720)*0.97;
+    deck.style.transform='scale('+sc+')';
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');fit()}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='p'||e.key==='P'){window.print()}
+  });
+  document.getElementById('stage').addEventListener('click',e=>{show(e.clientX>window.innerWidth/2?i+1:i-1)});
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)show(n)});
+  show(i);fit();
+})();
+</script>
+</body>
+</html>
