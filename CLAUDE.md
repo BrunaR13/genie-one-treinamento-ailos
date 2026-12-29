@@ -3,7 +3,8 @@
 Este repositório guarda o material de apoio dos treinamentos Genie One da Ailos:
 
 - **Treinamento 1**: usuários de negócio, perfil Consumer, sem SQL, 2h15. Fica na raiz, com a v2 em `versao-dados-reais/`.
-- **Treinamento 2**: analistas, Genie One + SQL, Consumer + Databricks SQL access, 3h15. Fica em `treinamento-2-sql/`. Use este arquivo para retomar o trabalho e ajustar os materiais quando chegarem as informações do cliente.
+- **Treinamento 2**: analistas, Genie One + SQL, Consumer + Databricks SQL access, 3h15. Fica em `treinamento-2-sql/`.
+- **Treinamento 3**: avançado, para quem constrói no workspace (não admins), Workspace access, 4h + 3h opcionais de hackathon. Fica em `treinamento-3-avancado/`. A sequência recomendada é T3 → T2 → T1. Use este arquivo para retomar o trabalho e ajustar os materiais quando chegarem as informações do cliente.
 
 > ⚠️ **O repositório é PÚBLICO.** Nunca suba nomes reais de tabelas ou Genie Agents internos, números da Ailos, o gabarito preenchido da v2, nomes de pessoas do cliente ou qualquer dado de cooperado. Informação real vai numa **cópia interna** (Drive/SharePoint) ou em notas locais fora do repositório.
 
@@ -11,6 +12,7 @@ Este repositório guarda o material de apoio dos treinamentos Genie One da Ailos
 
 ## Origem
 
+- **T3:** a base é o PDF **"Plano de Treinamento — Avancado"**, em `Treinamentos/`: regras de uso seguro, 5 labs, governança de IA, hackathon, controles e pontos a confirmar.
 - **T2:** a base é o PDF **"Plano de Treinamento — GenieSQL"** (Genie One + SQL para usuários intermediários), também em `Treinamentos/`. Ele tem a agenda, os labs, o checklist do analista, os acessos, as opções A/B/C de criação e os pontos a confirmar.
 - **T1:** a base é o PDF **"Plano de Treinamento — Genie One para Usuários de Negócio (Ailos)"**, que fica fora do repositório, na pasta local `Treinamentos/`. Ele define a agenda, os blocos, as 4 missões, a regra de ouro, a preparação e os pontos a confirmar.
 - A seção "Materiais de apoio" do PDF pedia: deck, guia de bolso, roteiro do hands-on e banco de perguntas. Também foi criado o que a seção "Preparação" do PDF implicava: ambiente fictício, configuração do Genie Agent, skill, gabarito, checklist e templates.
@@ -25,6 +27,7 @@ Este repositório guarda o material de apoio dos treinamentos Genie One da Ailos
 | 2026-12-29 | **v2 (dados reais, rascunho)** criada em `versao-dados-reais/`, para o caso de o hands-on usar os Genie Agents já existentes no ambiente da Ailos. Contém só os materiais que mudam. |
 | 2026-12-29 | Este `CLAUDE.md` e a pasta `ferramentas/` criados para guardar o histórico e os scripts. |
 | 2026-12-29 | **Treinamento 2** criado em `treinamento-2-sql/`: deck (27 slides), roteiro dos 4 labs, cola do analista, guia do instrutor, gabarito (md + sql), checklist, proposta A/B/C, pesquisa e ambiente (atendimentos fictícios, 2 Metric Views, dashboard, acessos/sandbox). |
+| 2026-12-29 | **Treinamento 3** criado em `treinamento-3-avancado/`: deck (26 slides), roteiro dos 5 labs, cola do construtor, notebooks (Lab 2 com erros, Lab 4), exemplos de Genie Code, curadoria + benchmarks, roteiro do Designer, demo de governança, kit do hackathon, guia, gabarito, checklist, pesquisa e ambiente (base consolidada, Metric View de referência, sandbox). `gerar_atendimentos.py` do T2 passou a gerar também `atendimentos_rotulados.csv`, sem alterar o `atendimentos.csv`. |
 
 ## Decisões tomadas (e por quê)
 
@@ -149,6 +152,38 @@ Para listar todos de novo: `grep -rnoE '\[[^]]*(Genie Agent|Cooperativa X|oficia
 - Cola do analista: ≈ 291 mm, ou seja, pouca folga no A4. Os blocos `<pre>` não podem estourar a largura; confira com `scrollWidth > clientWidth`.
 - Se mudar uma definição (inadimplente, ativo), alinhe: YAML das Metric Views, `gabarito.sql`, `gabarito.md`, notas do deck, roteiro e as instruções do Genie Agent do T1.
 
+## Treinamento 3 · Avançado (`treinamento-3-avancado/`)
+
+### Decisões
+- **Regras de uso seguro** em destaque: slide 2, um lembrete na abertura de cada lab, slide 25, roteiro e cola. A redação ainda depende de validação da governança da Ailos.
+- **`base_cooperados_ref`** (1 linha por cooperado: cadastro e cartões hoje, crédito no último fechamento) faz duas coisas: é a fonte da Metric View do Lab 3, seguindo a regra de uma fonte de fatos para Genie, e é o resultado esperado do Lab 5 no Designer. O Lab 3 vem antes do Lab 5, por isso o instrutor cria a versão de referência e o participante troca a `source` no fim do Lab 5, fechando o ciclo.
+- **`mv_indicadores_ref`**: o `pct_cartao_ativo` conta só cooperados ativos (5.489 / 10.424 = 52,66%). A medida de saldo chama `saldo_devedor_total`, para não coincidir com o nome da coluna.
+- **Lab 2**: notebook com 3 erros propositais.
+  - Um quebra a execução: `data_admisao`.
+  - Dois são silenciosos: `isNotNull` no filtro de ativos dá 1.576, e `F.month` mistura os anos.
+- **Lab 4**: amostra rotulada de 60 atendimentos; o atendente acerta 53/60 (88,3%). O passo de "processar só o necessário" reclassifica só os 42 "Outros".
+- **Projeção do Lab 1C**: varia com o método. A tendência de 2026 dá ≈10.803 em mar/27; os últimos 3 meses dão ≈10.577.
+- **Criação** só em `treinamento.ws3_sandbox`, com sufixo das iniciais do participante.
+- **Hackathon**: 6 missões somando 100 pontos, mais bônus; uso inseguro é eliminatório.
+- **Tempo de governança**: o PDF diz 15 min na agenda e 20 min no detalhamento. Ficou registrado como ponto a confirmar.
+
+### Pendências com o cliente (T3)
+1. Redação oficial das regras de uso seguro.
+2. Se o upload de dados pela interface será desabilitado no workspace do treinamento (e se isso cobre a importação de arquivos no Designer, ponto a confirmar pela Databricks).
+3. Política de conectores externos no Genie One e no Genie Code.
+4. Demonstração opcional de IA em documentos (sim/não).
+5. Formato do hackathon: cenário fictício ou caso real anonimizado; data e prêmios.
+6. Se os participantes poderão criar Metric Views e Genie Agents no schema de treinamento.
+7. Tempo do bloco de governança (15 × 20 min).
+
+### Campos a preencher (T3)
+`[nome]`, `[redação oficial]` (deck slides 1–2) · `[data e formato]`, `[link]` (slides 24 e 26) · `[repo Git do treinamento]` (roteiro-lab5) · `[endpoint disponível no workspace]` (notebook do Lab 4) · `[habilitado / desabilitado]` (demo-governanca).
+
+### Validações (T3)
+- SQL, notebooks e Metric View **ainda não foram executados**. Os números vêm de `ferramentas/calcular_gabarito_t3.py`.
+- A acurácia da IA no Lab 4 só existe depois de rodar; há um campo para anotar no gabarito.
+- A cola do construtor mede ≈ 282 mm (cabe em A4).
+
 ## Ferramentas
 
 | Script | Para quê |
@@ -159,6 +194,7 @@ Para listar todos de novo: `grep -rnoE '\[[^]]*(Genie Agent|Cooperativa X|oficia
 | `ferramentas/gerar_deck_v2.py` | Deck v2 a partir do v1 (substituições exatas; sobrescreve o v2) |
 | `ferramentas/calcular_gabarito_t2.py` | Números do gabarito do Treinamento 2 (Lab 1, Lab 3, divergências do Lab 4) |
 | `treinamento-2-sql/ambiente/gerar_atendimentos.py` | Textos fictícios de atendimento (T2, Lab 2) |
+| `ferramentas/calcular_gabarito_t3.py` | Números do gabarito do Treinamento 3 (base consolidada, Metric View, projeção) |
 | `ferramentas/verificar_layout.js` | Checagem de layout do deck e do guia de bolso no navegador |
 
 ## Git / GitHub

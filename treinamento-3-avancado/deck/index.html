@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinamento 3 · Avançado · Ailos</title>
+<style>
+  :root{
+    --navy:#1B3139; --navy-2:#0F2229; --lava:#FF3621; --lava-soft:#FFE3DE;
+    --oat:#F9F7F4; --oat-2:#EEEDE9; --ink:#1B3139; --muted:#5A6F77;
+    --green:#00A972; --green-soft:#DDF4EA; --amber:#FFAB00; --amber-soft:#FFF3D6;
+    --w:1280px; --h:720px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b161a;font-family:"DM Sans","Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #deck{width:var(--w);height:var(--h);position:relative;transform-origin:center center}
+  section.slide{position:absolute;inset:0;background:var(--oat);padding:64px 80px 72px;display:none;flex-direction:column;overflow:hidden;border-radius:6px}
+  section.slide.active{display:flex}
+  section.dark{background:var(--navy);color:#fff}
+  section.lava{background:var(--lava);color:#fff}
+  .eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lava);margin-bottom:14px}
+  .dark .eyebrow{color:#FF8A75}
+  .lava .eyebrow{color:#fff;opacity:.85}
+  h1{font-size:60px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+  h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin-bottom:28px}
+  h3{font-size:22px;font-weight:700;margin-bottom:8px}
+  p,li{font-size:22px;line-height:1.45}
+  .sub{font-size:24px;color:var(--muted);max-width:900px;margin-top:20px}
+  .dark .sub{color:#C9D3D6}
+  ul.b{list-style:none;display:flex;flex-direction:column;gap:14px}
+  ul.b li{padding-left:30px;position:relative}
+  ul.b li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:2px;background:var(--lava)}
+  .accent{color:var(--lava)}
+  .dark .accent{color:#FF8A75}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border-radius:10px;padding:24px 26px;border:1px solid var(--oat-2)}
+  .dark .card{background:#24414B;border-color:#2F525D}
+  .card p,.card li{font-size:19px}
+  .card.good{border-top:6px solid var(--green)}
+  .card.bad{border-top:6px solid var(--lava)}
+  .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+  .tag.good{background:var(--green-soft);color:#006B48}
+  .tag.bad{background:var(--lava-soft);color:#B3200F}
+  .golden{margin-top:auto;background:var(--navy);color:#fff;border-left:10px solid var(--lava);padding:28px 34px;border-radius:8px}
+  .golden .k{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A75;font-weight:700;margin-bottom:8px}
+  .golden p{font-size:28px;line-height:1.35;font-weight:600}
+  .bigquote{font-size:44px;line-height:1.25;font-weight:700;max-width:1050px}
+  table.t{width:100%;border-collapse:collapse;font-size:20px;background:#fff;border-radius:10px;overflow:hidden}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+  table.t td{padding:12px 16px;border-bottom:1px solid var(--oat-2);vertical-align:top}
+  table.t td:first-child{font-weight:700;white-space:nowrap}
+  .formula{display:flex;gap:10px;margin:6px 0 26px}
+  .formula div{flex:1;background:var(--navy);color:#fff;border-radius:8px;padding:16px 10px;text-align:center;font-weight:700;font-size:20px}
+  .formula div span{display:block;font-size:14px;font-weight:500;color:#C9D3D6;margin-top:4px}
+  .formula div:nth-child(odd){background:var(--lava)}
+  .formula div:nth-child(odd) span{color:#FFE3DE}
+  .q{font-style:italic;background:#fff;border:1px solid var(--oat-2);border-radius:8px;padding:14px 18px;font-size:20px;line-height:1.4}
+  .q.bad{border-left:6px solid var(--lava)}
+  .q.good{border-left:6px solid var(--green)}
+  .dark .q{background:#24414B;border-color:#2F525D;color:#fff}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:14px}
+  .steps li{list-style:none;counter-increment:s;padding-left:58px;position:relative;min-height:42px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--lava);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .agenda td{font-size:19px;padding:9px 14px}
+  .agenda tr.brk td{background:var(--oat-2);color:var(--muted)}
+  .pendente{background:var(--amber-soft);border:1px dashed var(--amber);border-radius:4px;padding:0 6px;color:#7A5200;font-weight:600}
+  .dark .pendente{background:#4A3A10;color:#FFD87A;border-color:#FFAB00}
+  .mission{display:flex;gap:14px;flex-direction:column}
+  .mission .row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+  .mission .lbl{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding-top:16px}
+  .timer{position:absolute;top:58px;right:80px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;padding:8px 16px;border-radius:30px}
+  .dark .timer{background:var(--lava)}
+  .footer{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted);letter-spacing:.04em}
+  .dark .footer,.lava .footer{color:#9FB2B8}
+  .lava .footer{color:#FFE3DE}
+  .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--lava);transition:width .25s}
+  .dark .bar{background:#FF8A75}
+  .code{font-family:"DM Mono",ui-monospace,Menlo,monospace;background:#0F2229;color:#E6EDF0;border-radius:8px;padding:18px 22px;font-size:17px;line-height:1.45;white-space:pre;overflow:hidden}
+  .lava .steps li::before{background:#fff;color:var(--lava)}
+  aside.notes{display:none}
+  #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#111;color:#eee;font-size:17px;line-height:1.5;padding:16px 26px;border-top:3px solid var(--lava);display:none;z-index:10}
+  #notes.on{display:block}
+  #notes b{color:#FF8A75}
+  #help{position:fixed;right:14px;bottom:10px;color:#6c858c;font-size:12px;z-index:5}
+  .two-col-q{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .center{justify-content:center}
+  .small{font-size:18px;color:var(--muted)}
+  .dark .small{color:#9FB2B8}
+  .check li{font-size:24px}
+  .check li b{color:var(--lava)}
+  .chip{display:inline-block;background:var(--navy);color:#fff;border-radius:30px;padding:6px 16px;font-size:18px;font-weight:600;margin:4px 6px 4px 0}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .flow .card{position:relative}
+  .flow .n{font-size:46px;font-weight:800;color:var(--lava);line-height:1}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    #deck{transform:none!important;width:auto;height:auto}
+    section.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border-radius:0}
+    #notes,#help,.bar{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<!-- 1 Capa -->
+<section class="slide dark">
+  <div class="eyebrow">Treinamento 3 · Avançado · 4h (+ 3h opcionais de hackathon)</div>
+  <h1>IA para quem constrói:<br><span class="accent">Genie One, Genie Code e camada semântica</span></h1>
+  <p class="sub">Para analistas, engenheiros e cientistas de dados que já usam SQL, PySpark e a plataforma no dia a dia.</p>
+  <div style="margin-top:auto;display:flex;gap:40px">
+    <div><div class="small">Público</div><p>Quem constrói no workspace (não administradores)</p></div>
+    <div><div class="small">Acesso</div><p>Workspace access</p></div>
+    <div><div class="small">Instrutor(a)</div><p><span class="pendente">[nome]</span></p></div>
+  </div>
+  <aside class="notes">Ritmo mais rápido que T1 e T2: conceitos básicos entram como recapitulação. Confirmar que todos abrem um notebook serverless e o SQL Editor.</aside>
+</section>
+
+<!-- 2 Regras -->
+<section class="slide lava">
+  <div class="eyebrow">Antes de tudo · regras de uso seguro do ambiente</div>
+  <h2 style="color:#fff">Cinco regras, repetidas em cada lab</h2>
+  <ol class="steps" style="gap:12px">
+    <li><p><b>No Databricks, só dados anonimizados.</b> Nada de outro ambiente, ferramenta ou base fora dos critérios de anonimização da Ailos.</p></li>
+    <li><p><b>Sem upload de arquivos com dados reais</b>: planilhas, CSV, PDFs, extrações de outros sistemas.</p></li>
+    <li><p><b>Sem conectar fontes ou ferramentas externas</b> por conta própria. Novas integrações passam pelo processo oficial.</p></li>
+    <li><p><b>No treinamento, só dados fictícios.</b></p></li>
+    <li><p><b>Na dúvida, pergunte</b> ao time de plataforma/governança antes de trazer qualquer dado.</p></li>
+  </ol>
+  <aside class="notes">Redação oficial a validar com a governança da Ailos: <span class="pendente">[redação oficial]</span>. O treinamento não incentiva nenhuma prática que leve dados não anonimizados para o Databricks.</aside>
+</section>
+
+<!-- 3 Papel -->
+<section class="slide">
+  <div class="eyebrow">Por que vocês vêm primeiro</div>
+  <h2>Vocês constroem o que os outros consomem</h2>
+  <div class="grid3">
+    <div class="card"><h3>Treinamento 1</h3><p>Usuários de negócio perguntam no <b>Genie One</b>, nos agents e skills que <b>vocês</b> mantêm.</p></div>
+    <div class="card"><h3>Treinamento 2</h3><p>Analistas validam com SQL e <b>Metric Views</b> que <b>vocês</b> definem.</p></div>
+    <div class="card"><h3>Treinamento 3</h3><p>Vocês: construir e manter <b>Metric Views, Genie Agents, skills</b> e pipelines.</p></div>
+  </div>
+  <p class="sub" style="margin-top:30px">Por isso este treinamento deve acontecer <b>antes</b> dos outros dois.</p>
+</section>
+
+<!-- 4 Agenda -->
+<section class="slide">
+  <div class="eyebrow">Agenda · 4h</div>
+  <h2>Como vamos usar o tempo</h2>
+  <table class="t agenda">
+    <tr><th>Horário</th><th>Bloco</th><th>Formato</th></tr>
+    <tr><td>0:00</td><td>Abertura: novidades da plataforma e regras de uso seguro</td><td>Apresentação</td></tr>
+    <tr><td>0:15</td><td>Lab 1 · Genie One completo: perguntas, skills, agendamentos, execução de código</td><td>Hands-on</td></tr>
+    <tr><td>0:50</td><td>Lab 2 · Genie Code para desenvolvimento e análise</td><td>Hands-on</td></tr>
+    <tr class="brk"><td>1:35</td><td>Intervalo</td><td>15 min</td></tr>
+    <tr><td>1:50</td><td>Lab 3 · Camada semântica: Metric Views, Genie Agents, dashboards e alertas</td><td>Hands-on</td></tr>
+    <tr><td>2:35</td><td>Lab 4 · AI Functions em escala</td><td>Hands-on</td></tr>
+    <tr><td>3:05</td><td>Lab 5 · Lakeflow Designer com tabelas governadas</td><td>Hands-on</td></tr>
+    <tr><td>3:45</td><td>Governança de IA, integrações e fechamento</td><td>Demo + discussão</td></tr>
+  </table>
+</section>
+
+<!-- 5 Novidades -->
+<section class="slide">
+  <div class="eyebrow">Abertura · novidades em destaque</div>
+  <h2>O que vamos usar hoje</h2>
+  <div class="grid3">
+    <div class="card"><h3>Genie One</h3><p>Perguntas, skills, agendamentos e, com workspace access, <b>execução de código</b>.</p></div>
+    <div class="card"><h3>Genie Code</h3><p>Assistente para notebooks e SQL Editor: planeja, gera, executa e corrige.</p></div>
+    <div class="card"><h3>Metric Views</h3><p>Métricas de negócio com definição única.</p></div>
+    <div class="card"><h3>Genie Agents</h3><p>Agents curados: instruções, definições, exemplos de SQL, benchmarks.</p></div>
+    <div class="card"><h3>AI Functions</h3><p>IA direto no SQL e no PySpark, com cuidado de custo e qualidade.</p></div>
+    <div class="card"><h3>Lakeflow Designer</h3><p>Preparação visual de dados que vira código, Git e job.</p></div>
+  </div>
+</section>
+
+<!-- 6 Seção Lab 1 -->
+<section class="slide dark center">
+  <div class="eyebrow">0:15 – 0:50 · 35 min</div>
+  <h1>Lab 1 · <span class="accent">Genie One completo</span></h1>
+  <p class="sub">Só dados fictícios · sem upload · sem conectores externos</p>
+</section>
+
+<!-- 7 Lab1 A/B/C -->
+<section class="slide">
+  <div class="eyebrow">Lab 1 · Recapitulação acelerada do T1 + o que só este perfil usa</div>
+  <h2>Perguntar, padronizar, automatizar, calcular</h2>
+  <div class="grid3">
+    <div class="card"><h3>A · Perguntar e conferir · 10 min</h3><p>As 4 perguntas do T1. Leia as <b>fontes citadas</b> e o <b>SQL gerado</b>. Vocês validam as hipóteses do negócio.</p></div>
+    <div class="card"><h3>B · Skills e agendamentos · 15 min</h3><p>Crie uma <b>skill pessoal</b> e chame com <b>/</b>. Compartilhe e instale uma skill do time. Crie um agendamento e use <b>rodar agora</b>.</p></div>
+    <div class="card"><h3>C · Execução de código · 10 min</h3><p>Com workspace access, o Genie One <b>executa código</b>. Peça uma análise além do SQL, como uma projeção simples.</p></div>
+  </div>
+  <div class="card bad" style="margin-top:22px"><p><b>Agendado ≠ oficial.</b> Resultado que chega por e-mail com PDF continua sendo exploratório. Consumer e Databricks SQL conversam com o Genie One, mas <b>não executam código</b>.</p></div>
+  <aside class="notes">Gabarito das 4 perguntas: 218 admitidos (VV ago–dez) · 4,04% inadimplência (30/11, tomadores) · 162/383 = 42,3% cartão ativo · 9.422 → 10.424 ativos. Parte C: a projeção depende do método. Tendência anual +96/mês dá ~10.803 em mar/27; últimos 3 meses (+51/mês) dá ~10.577. Ótimo exemplo de por que é exploratório.</aside>
+</section>
+
+<!-- 8 Seção Lab 2 -->
+<section class="slide dark center">
+  <div class="eyebrow">0:50 – 1:35 · 45 min</div>
+  <h1>Lab 2 · <span class="accent">Genie Code</span><br>para desenvolvimento e análise</h1>
+  <p class="sub">Só dados fictícios · sem upload · sem conectores externos</p>
+</section>
+
+<!-- 9 Lab2 A -->
+<section class="slide">
+  <div class="eyebrow">Lab 2 · Parte A · Do pedido ao notebook</div>
+  <div class="timer">15 min</div>
+  <h2>Ele planeja, você aprova</h2>
+  <div class="grid2">
+    <ol class="steps" style="gap:12px">
+      <li><p style="font-size:20px">Abra um notebook vazio (serverless).</p></li>
+      <li><p style="font-size:20px">Peça uma análise exploratória referenciando a tabela com <b>@</b>.</p></li>
+      <li><p style="font-size:20px">Acompanhe o <b>plano</b>, responda às perguntas de esclarecimento.</p></li>
+      <li><p style="font-size:20px"><b>Aprove ou rejeite</b> cada passo.</p></li>
+    </ol>
+    <div>
+      <div class="q" style="font-size:19px">Faça uma análise exploratória de @treinamento.genie_one_ficticio.cooperados: distribuição por cooperativa, tipo de pessoa e ano de admissão, e taxa de desligamento por cooperativa.</div>
+      <div class="card" style="margin-top:18px;border-left:8px solid var(--amber)"><p><b>No treinamento: aprovação manual</b> de cada ação, para entender o que está sendo executado. O Genie Code usa <b>as suas permissões</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Lab2 B -->
+<section class="slide">
+  <div class="eyebrow">Lab 2 · Parte B · Produtividade no dia a dia</div>
+  <div class="timer">15 min</div>
+  <h2>Converter, corrigir, explicar</h2>
+  <div class="grid2">
+    <ul class="b">
+      <li><p><b>Converter</b> uma consulta SQL em PySpark (e o contrário).</p></li>
+      <li><p><b>Diagnosticar e corrigir</b> o notebook com erros propositais.</p></li>
+      <li><p>Pedir uma <b>visualização</b> e uma <b>interpretação</b> do resultado.</p></li>
+      <li><p>Usar o Genie Code no <b>SQL Editor</b> para escrever e explicar consultas.</p></li>
+    </ul>
+    <div class="card bad">
+      <span class="tag bad">Notebook com 3 erros</span>
+      <p>Um quebra a execução. <b>Dois são silenciosos</b> e só aparecem se você perguntar sobre a lógica ou conferir o número.</p>
+      <p class="small" style="margin-top:10px">Referência: 10.424 ativos · 1.653 admissões em 2026</p>
+    </div>
+  </div>
+  <aside class="notes">notebooks/lab2_analise_admissoes_com_erros.py. Erros: 1) data_admisao (quebra); 2) isNotNull no filtro de ativos (dá 1.576 em vez de 10.424); 3) F.month mistura anos. Gabarito em lab2_gabarito_corrigido.py.</aside>
+</section>
+
+<!-- 11 Lab2 C -->
+<section class="slide">
+  <div class="eyebrow">Lab 2 · Parte C · Padronizar e automatizar o time</div>
+  <div class="timer">15 min</div>
+  <h2>Instruções, skills e agendamentos</h2>
+  <div class="grid3">
+    <div class="card"><h3>Instruções</h3><p>Convenções de código, bibliotecas preferidas, padrões de nomes da Ailos.</p></div>
+    <div class="card"><h3>Skills</h3><p>Capacidades do domínio, como um padrão de <b>análise de carteira</b>.</p></div>
+    <div class="card"><h3>Agendamentos</h3><p>Checagem diária dos seus jobs com explicação das falhas; qualidade de dados: duplicados, nulos, mudanças fora do padrão.</p></div>
+  </div>
+  <p class="sub" style="margin-top:28px"><b>Discussão:</b> quais padrões e rotinas da Ailos valeria registrar como instruções, skills ou agendamentos?</p>
+  <aside class="notes">Exemplos prontos em genie-code/: instrucoes-exemplo.md, skill-analise-carteira/SKILL.md e agendamentos-exemplo.md.</aside>
+</section>
+
+<!-- 12 Intervalo -->
+<section class="slide dark center">
+  <div class="eyebrow">1:35 – 1:50</div>
+  <h1>Intervalo · <span class="accent">15 min</span></h1>
+</section>
+
+<!-- 13 Seção Lab 3 -->
+<section class="slide dark center">
+  <div class="eyebrow">1:50 – 2:35 · 45 min</div>
+  <h1>Lab 3 · <span class="accent">Camada semântica</span><br>e consumo</h1>
+  <p class="sub">O conteúdo do T2, agora com criação · só no sandbox</p>
+</section>
+
+<!-- 14 Lab3 A -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Parte A · Metric View</div>
+  <div class="timer">10 min</div>
+  <h2>Uma definição, <span class="accent">a mesma resposta</span> em todo lugar</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin-bottom:14px">Crie <b>mv_indicadores_&lt;iniciais&gt;</b> no sandbox, sobre <b>base_cooperados_ref</b> (1 linha por cooperado):</p>
+      <span class="chip">cooperados_ativos</span><span class="chip">admissoes</span><span class="chip">pct_cartao_ativo</span><span class="chip">pct_inadimplencia</span>
+      <p class="small" style="margin-top:18px">Compare com uma consulta "na mão". Esperado: 10.424 · 52,66% · 4,04%.</p>
+    </div>
+    <div class="code">measures:
+  - name: cooperados_ativos
+    expr: COUNT(1) FILTER (WHERE ativo)
+  - name: tomadores
+    expr: COUNT(1) FILTER
+          (WHERE tomador_credito)
+  - name: inadimplentes
+    expr: COUNT(1) FILTER
+          (WHERE inadimplente)
+  - name: pct_inadimplencia
+    expr: MEASURE(inadimplentes)
+          / MEASURE(tomadores)</div>
+  </div>
+  <aside class="notes">Gabarito: ambiente/01_base_consolidada_e_metric_view.sql (mv_indicadores_ref). Boa prática para Genie: uma única fonte de fatos por Metric View. Por isso a base consolidada, que é o que o Lab 5 vai reconstruir no Designer.</aside>
+</section>
+
+<!-- 15 Lab3 B -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Parte B · Genie Agent bem curado</div>
+  <div class="timer">15 min</div>
+  <h2>Curadoria: o que muda a qualidade</h2>
+  <ol class="steps" style="gap:12px">
+    <li><p>Crie um Genie Agent sobre a <b>sua Metric View</b>.</p></li>
+    <li><p>Adicione <b>instruções</b> com as definições de negócio e <b>exemplos de SQL</b>.</p></li>
+    <li><p>Teste as <b>4 perguntas do T1</b>, leia o SQL gerado e ajuste.</p></li>
+    <li><p>Transforme as perguntas testadas em <b>benchmarks</b> e rode.</p></li>
+  </ol>
+  <aside class="notes">Textos prontos em ../ambiente/genie-agent-configuracao.md (T1) e genie-agent/curadoria.md (T3, versão sobre a Metric View, com benchmarks). Meta: 4/4 corretas no benchmark.</aside>
+</section>
+
+<!-- 16 Lab3 C/D -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Partes C e D</div>
+  <h2>Dashboard, alerta e skill compartilhada</h2>
+  <div class="grid3">
+    <div class="card"><h3>C · Dashboard · 10 min</h3><p>Sobre a Metric View: evolução de ativos, admissões por cooperativa, inadimplência. <b>Publique</b> e veja como o Consumer enxerga.</p></div>
+    <div class="card"><h3>C · Alerta · 5 min</h3><p>Inadimplência acima de um limite (ex.: 4%).</p></div>
+    <div class="card"><h3>D · Skill · 5 min</h3><p>Demo: <b>/explorar-cooperados</b>, a skill do T1, com definições, formato e aviso exploratório.</p></div>
+  </div>
+  <aside class="notes">Roteiro do dashboard: ../treinamento-2-sql/ambiente/dashboard-construcao.md, trocando as fontes pela Metric View do participante. Skill: ../ambiente/skill-explorar-cooperados/SKILL.md.</aside>
+</section>
+
+<!-- 17 Seção Lab 4 -->
+<section class="slide dark center">
+  <div class="eyebrow">2:35 – 3:05 · 30 min</div>
+  <h1>Lab 4 · <span class="accent">AI Functions</span> em escala</h1>
+  <p class="sub">Só dados fictícios · sem upload · sem conectores externos</p>
+</section>
+
+<!-- 18 Lab4 -->
+<section class="slide">
+  <div class="eyebrow">Lab 4 · SQL e PySpark</div>
+  <h2>Qualidade e custo antes de escalar</h2>
+  <div class="grid2">
+    <div>
+      <span class="chip">ai_classify</span><span class="chip">ai_extract</span><span class="chip">ai_summarize</span><span class="chip">ai_query</span>
+      <ul class="b" style="margin-top:18px">
+        <li><p>Teste com <b>LIMIT</b>.</p></li>
+        <li><p>Meça a qualidade numa <b>amostra rotulada</b> (60 linhas; o atendente acerta 88%).</p></li>
+        <li><p>Processe <b>só o necessário</b> e grave <b>uma vez</b>.</p></li>
+        <li><p>Acompanhe o <b>consumo</b>.</p></li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">Ponto de atenção</span>
+      <p style="font-size:21px">As AI Functions <b>deixam de funcionar em runtimes anteriores ao DBR 17.3</b> a partir de <b>15/01/2027</b>.</p>
+      <p style="margin-top:12px">Bom momento para revisar os workloads que usam <b>ai_classify</b>.</p>
+    </div>
+  </div>
+  <aside class="notes">notebooks/lab4_ai_functions_em_escala.py. O passo 4 reclassifica só os 42 "Outros", exemplo de processar só o necessário.</aside>
+</section>
+
+<!-- 19 Seção Lab 5 -->
+<section class="slide dark center">
+  <div class="eyebrow">3:05 – 3:45 · 40 min</div>
+  <h1>Lab 5 · <span class="accent">Lakeflow Designer</span><br>com tabelas governadas</h1>
+  <p class="sub">Só tabelas que já estão no Unity Catalog · sem importar arquivos</p>
+</section>
+
+<!-- 20 Lab5 -->
+<section class="slide">
+  <div class="eyebrow">Lab 5 · Construir e levar para produção</div>
+  <h2>Preparação → camada semântica → consumo</h2>
+  <div class="grid2">
+    <div class="card"><h3>A · Construir · 25 min</h3><p>Base consolidada de cooperados com status do cartão e do crédito: filtros, joins, agregações. Genie Code dentro do Designer. Pré-visualize cada passo.</p></div>
+    <div class="card"><h3>B · Produção · 15 min</h3><p>Veja o <b>código gerado</b> e versione em <b>Git</b>. Agende como <b>job</b>. Use a tabela como fonte da sua Metric View.</p></div>
+  </div>
+  <div class="card bad" style="margin-top:22px"><span class="tag bad">Fora do escopo</span><p>Iniciar um visual data prep <b>importando arquivos</b> (CSV, JSON, Excel, PDF). Pelas regras da Ailos, não será usado.</p></div>
+  <aside class="notes">Roteiro passo a passo em designer/roteiro-lab5.md. Conferência: a tabela do participante deve bater com base_cooperados_ref (12.000 linhas, 10.424 ativos, 5.489 com cartão ativo). Discussão final: quando usar Designer, notebook ou pipeline declarativo.</aside>
+</section>
+
+<!-- 21 Designer x notebook x pipeline -->
+<section class="slide">
+  <div class="eyebrow">Lab 5 · Discussão</div>
+  <h2>Designer, notebook ou pipeline declarativo?</h2>
+  <table class="t">
+    <tr><th>Ferramenta</th><th>Quando usar</th></tr>
+    <tr><td>Lakeflow Designer</td><td>Preparação visual de dados governados; analistas que preferem canvas; resultado vira código e job</td></tr>
+    <tr><td>Notebook</td><td>Exploração, análise, ciência de dados, lógica que exige Python/PySpark</td></tr>
+    <tr><td>Pipeline declarativo</td><td>Fluxos de produção com dependências, qualidade de dados (expectations), incremental/streaming</td></tr>
+  </table>
+</section>
+
+<!-- 22 Seção governança -->
+<section class="slide dark center">
+  <div class="eyebrow">3:45 – 4:00 · Demo + discussão</div>
+  <h1>Governança de IA<br><span class="accent">e integrações</span></h1>
+  <p class="sub">O que existe, o que não fazer e quem controla</p>
+</section>
+
+<!-- 23 Governança -->
+<section class="slide">
+  <div class="eyebrow">Governança de IA e integrações</div>
+  <h2>Existe, mas não é para usar por conta própria</h2>
+  <div class="grid2">
+    <div class="card"><h3>Conectores externos (MCP)</h3><p>Genie One e Genie Code podem se conectar a ferramentas externas. Admins controlam quem usa cada conector e quais ferramentas ficam disponíveis. Na Ailos: <b>processo oficial</b>.</p></div>
+    <div class="card"><h3>Upload pela interface</h3><p>Configuração de admin permite ou bloqueia o upload de dados, inclusive em Genie Agents.</p></div>
+    <div class="card"><h3>Permissões do usuário</h3><p>Genie Code e Genie One só acessam o que você acessa. Isso protege o dado, mas <b>não impede trazer dado de fora</b>. Daí as regras.</p></div>
+    <div class="card"><h3>Unity AI Gateway</h3><p>Governança e monitoramento centralizados do uso de modelos e agentes de IA.</p></div>
+  </div>
+  <aside class="notes">Roteiro em governanca/demo-governanca.md. Mostrar as telas de admin só se a Ailos autorizar; caso contrário, slides.</aside>
+</section>
+
+<!-- 24 Fechamento -->
+<section class="slide">
+  <div class="eyebrow">Fechamento</div>
+  <h2>O papel de vocês daqui para frente</h2>
+  <div class="flow">
+    <div class="card"><div class="n">1</div><h3>Preparar</h3><p>Designer, notebooks e pipelines com dados governados.</p></div>
+    <div class="card"><div class="n">2</div><h3>Definir</h3><p>Metric Views com definição única.</p></div>
+    <div class="card"><div class="n">3</div><h3>Curar</h3><p>Genie Agents, skills e benchmarks.</p></div>
+    <div class="card"><div class="n">4</div><h3>Sustentar</h3><p>Dashboards, alertas e agendamentos para T1 e T2.</p></div>
+  </div>
+  <p class="sub" style="margin-top:26px">Hackathon: <span class="pendente">[data e formato]</span> · Pesquisa: <span class="pendente">[link]</span></p>
+</section>
+
+<!-- 25 Regras de novo -->
+<section class="slide lava center">
+  <div class="eyebrow">Para levar · regras de uso seguro</div>
+  <p class="bigquote">Só dados anonimizados. Sem upload de dados reais. Sem conectores por conta própria.</p>
+  <p class="bigquote" style="margin-top:22px;font-weight:500">Na dúvida, <b>pergunte antes</b> ao time de plataforma e governança.</p>
+</section>
+
+<!-- 26 Hackathon -->
+<section class="slide dark">
+  <div class="eyebrow">Mini hackathon · opcional · 3h · outra sessão</div>
+  <h2>Cooperativa Fictícia Vale Verde</h2>
+  <div class="grid2">
+    <table class="t">
+      <tr><th>Horário</th><th>Bloco</th></tr>
+      <tr><td>0:00</td><td>Briefing: cenário, dados e missões</td></tr>
+      <tr><td>0:10</td><td>Hackathon em equipes (1h50)</td></tr>
+      <tr><td>2:00</td><td>Apresentações, placar e premiação</td></tr>
+    </table>
+    <div class="card">
+      <h3>Regra do hackathon</h3>
+      <p>Soluções que dependam de <b>upload de arquivos</b> ou de <b>conectores externos</b> não são aceitas. Isso entra no critério de avaliação.</p>
+      <p class="small" style="margin-top:12px">Formato: <span class="pendente">[cenário fictício · caso real com dados já anonimizados]</span></p>
+    </div>
+  </div>
+  <aside class="notes">Kit completo em hackathon/: briefing, missões com pontuação, critérios e placar.</aside>
+</section>
+
+</div></div>
+<div id="notes"></div>
+<div id="help">← → navegar · N notas · F tela cheia · P imprimir</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('section.slide')];
+  const notes=document.getElementById('notes');
+  const deck=document.getElementById('deck');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  slides.forEach((s,k)=>{
+    const f=document.createElement('div');f.className='footer';
+    f.innerHTML='<span>Treinamento 3 · Avançado · Ailos</span><span>'+(k+1)+' / '+slides.length+'</span>';
+    s.appendChild(f);
+    const b=document.createElement('div');b.className='bar';b.style.width=((k+1)/slides.length*100)+'%';s.appendChild(b);
+  });
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    const a=slides[i].querySelector('aside.notes');
+    notes.innerHTML='<b>Notas · slide '+(i+1)+'</b><br>'+(a?a.innerHTML:'<i>sem notas</i>');
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function fit(){
+    const sc=Math.min(window.innerWidth/1280,(window.innerHeight-(notes.classList.contains('on')?notes.offsetHeight:0))/720)*0.97;
+    deck.style.transform='scale('+sc+')';
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');fit()}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='p'||e.key==='P'){window.print()}
+  });
+  document.getElementById('stage').addEventListener('click',e=>{show(e.clientX>window.innerWidth/2?i+1:i-1)});
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)show(n)});
+  show(i);fit();
+})();
+</script>
+</body>
+</html>

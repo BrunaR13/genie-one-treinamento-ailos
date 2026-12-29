@@ -1,7 +1,7 @@
 """
 Gera textos FICTÍCIOS de atendimento para o Lab 2 (AI Functions) do Treinamento 2.
 
-Saída: ./dados/atendimentos.csv
+Saída: ./dados/atendimentos.csv e ./dados/atendimentos_rotulados.csv (60 linhas com o motivo correto, usada no T3)
   id_atendimento, id_cooperado, data_atendimento, canal, motivo_registrado, texto_atendimento
 
 - id_cooperado aponta para cooperados.csv do Treinamento 1 (../../ambiente/dados).
@@ -80,6 +80,7 @@ def gerar(seed: int, n: int, saida: Path) -> None:
     inicio, fim = date(2026, 7, 1), date(2026, 12, 28)
     motivos = list(PESO_MOTIVOS)
     linhas = []
+    verdade = {}  # motivo real de cada atendimento (para a amostra rotulada do T3)
     for i in range(1, n + 1):
         motivo = rng.choices(motivos, weights=[PESO_MOTIVOS[m] for m in motivos])[0]
         d = inicio + timedelta(days=rng.randint(0, (fim - inicio).days))
@@ -93,6 +94,7 @@ def gerar(seed: int, n: int, saida: Path) -> None:
         registrado = motivo if r > 0.15 else ("Outros" if r > 0.05 else rng.choice([m for m in motivos if m != motivo]))
         canal = "Ouvidoria" if "contestar" in texto and rng.random() < 0.5 else rng.choices(CANAIS, weights=PESO_CANAIS)[0]
         linhas.append([700000 + i, rng.choice(ids), d.isoformat(), canal, registrado, texto])
+        verdade[700000 + i] = motivo
 
     linhas.sort(key=lambda x: x[2])
     saida.parent.mkdir(parents=True, exist_ok=True)
@@ -101,6 +103,16 @@ def gerar(seed: int, n: int, saida: Path) -> None:
         w.writerow(["id_atendimento", "id_cooperado", "data_atendimento", "canal", "motivo_registrado", "texto_atendimento"])
         w.writerows(linhas)
     print(f"{len(linhas)} atendimentos em {saida.resolve()}")
+
+    # Amostra rotulada (Treinamento 3, Lab 4): 60 atendimentos com o motivo CORRETO,
+    # para medir a qualidade do ai_classify. Usa outro gerador para não alterar o CSV acima.
+    amostra = sorted(random.Random(seed + 1).sample(sorted(verdade), 60))
+    rot = saida.parent / "atendimentos_rotulados.csv"
+    with open(rot, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["id_atendimento", "motivo_correto"])
+        w.writerows([[i, verdade[i]] for i in amostra])
+    print(f"60 atendimentos rotulados em {rot.resolve()}")
 
 
 if __name__ == "__main__":
