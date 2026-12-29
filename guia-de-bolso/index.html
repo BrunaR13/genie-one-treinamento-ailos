@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de bolso · Genie One · Ailos</title>
+<style>
+  :root{--navy:#1B3139;--lava:#FF3621;--oat:#F9F7F4;--line:#E4E2DD;--muted:#5A6F77;--green:#00A972;--amber:#FFAB00}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans","Inter","Segoe UI",system-ui,sans-serif;color:var(--navy);background:#e9e7e2}
+  .page{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:11mm 12mm 8mm;display:flex;flex-direction:column;gap:4mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--lava);padding-bottom:4mm}
+  header h1{font-size:25px;line-height:1.1}
+  header h1 span{color:var(--lava)}
+  header .meta{font-size:11px;color:var(--muted);text-align:right}
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lava);margin-bottom:2.5mm}
+  p,li,td{font-size:11.8px;line-height:1.4}
+  .golden{background:var(--navy);color:#fff;border-left:7px solid var(--lava);padding:4mm 5mm;border-radius:4px}
+  .golden h2{color:#FF8A75}
+  .golden p{font-size:14.5px;font-weight:600;line-height:1.4}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .box{border:1px solid var(--line);border-radius:5px;padding:3.2mm 4mm}
+  .formula{display:flex;gap:1.5mm;margin-bottom:3mm}
+  .formula div{flex:1;text-align:center;background:var(--navy);color:#fff;border-radius:3px;padding:2mm 1mm;font-weight:700;font-size:11px}
+  .formula div:nth-child(odd){background:var(--lava)}
+  .formula div small{display:block;font-weight:500;font-size:9.5px;opacity:.85}
+  .ex{background:var(--oat);border-left:4px solid var(--green);padding:2.5mm 3mm;font-size:11.5px;font-style:italic;border-radius:2px}
+  ol,ul{padding-left:5mm;display:flex;flex-direction:column;gap:.8mm}
+  table{width:100%;border-collapse:collapse}
+  td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:1.6mm 2mm;background:var(--oat)}
+  .good th{color:#006B48}.bad th{color:#B3200F}
+  .pendente{background:#FFF3D6;border:1px dashed var(--amber);border-radius:3px;padding:0 3px;color:#7A5200;font-weight:600}
+  .vs td:first-child{color:#B3200F;width:38%}
+  .vs td:last-child{color:#006B48}
+  footer{margin-top:auto;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2.5mm}
+  .print{position:fixed;right:16px;top:16px;background:var(--lava);color:#fff;border:0;border-radius:4px;padding:10px 16px;font-weight:700;cursor:pointer}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .page{margin:0;box-shadow:none}
+    .print{display:none}
+  }
+</style>
+</head>
+<body>
+<button class="print" onclick="window.print()">Imprimir / salvar PDF</button>
+<div class="page">
+  <header>
+    <h1>Guia de bolso · <span>Genie One</span><br><small style="font-size:15px;font-weight:500">Pergunte aos dados em linguagem natural</small></h1>
+    <div class="meta">Ailos · usuários de negócio<br>Perfil Consumer</div>
+  </header>
+
+  <div class="golden">
+    <h2>Regra de ouro</h2>
+    <p>O Genie One ajuda a explorar e levantar hipóteses. Número para relatório, apresentação executiva ou decisão de negócio precisa ser validado por um analista de dados.</p>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>Onde acessar</h2>
+      <ul>
+        <li>Genie One: <span class="pendente">[endereço oficial Ailos]</span></li>
+        <li><b>Comece pelo Genie Agent do seu assunto</b>. Ele tem as definições de negócio da Ailos.</li>
+        <li>Você só vê os dados a que tem acesso. Um colega pode ver números diferentes.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Como ler a resposta</h2>
+      <ul>
+        <li><b>Resultado:</b> texto, tabela e, às vezes, gráfico.</li>
+        <li><b>Fontes citadas:</b> de qual Genie Agent ou tabela veio.</li>
+        <li><b>Premissas:</b> período, filtros e definições adotadas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>A fórmula da boa pergunta</h2>
+    <div class="formula">
+      <div>O QUÊ<small>métrica</small></div>
+      <div>DE QUEM<small>filtro</small></div>
+      <div>ONDE<small>cooperativa, posto</small></div>
+      <div>QUANDO<small>datas explícitas</small></div>
+      <div>COMO MOSTRAR<small>número, mês, gráfico</small></div>
+    </div>
+    <div class="ex">"Quantos cooperados pessoa física foram admitidos na Cooperativa Vale Verde entre 01/08/2026 e 31/12/2026? Mostre por mês em gráfico de barras."</div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>Boas práticas</h2>
+      <ul>
+        <li>Datas explícitas, nunca "recentemente" ou "este ano".</li>
+        <li>Nome exato da cooperativa, como nos sistemas.</li>
+        <li>Uma pergunta por vez; refine na mesma conversa: "e por posto?", "e em %?".</li>
+        <li>Pergunte a definição: "como você definiu inadimplente?".</li>
+        <li>Não fez sentido? Reformule. Não aceite o primeiro número sem conferir.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Checklist de conferência</h2>
+      <ol>
+        <li>O <b>período</b> é o que eu pedi?</li>
+        <li>Os <b>filtros</b> (cooperativa, tipo de cooperado) estão certos?</li>
+        <li>Qual <b>definição</b> de negócio foi usada?</li>
+        <li>De qual <b>fonte</b> veio o número?</li>
+        <li>O número <b>faz sentido</b> com o que conheço do negócio?</li>
+      </ol>
+    </div>
+  </div>
+
+
+  <div class="cols">
+    <table class="good box" style="padding:0">
+      <tr><th>Use para…</th></tr>
+      <tr><td>Ordem de grandeza rápida · investigar tendências · formular hipóteses · preparar conversa com o time de dados</td></tr>
+    </table>
+    <table class="bad box" style="padding:0">
+      <tr><th>Não use diretamente para…</th></tr>
+      <tr><td>Relatórios oficiais e regulatórios · apresentações executivas · metas, remuneração, crédito · comunicação externa</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2>Achou algo interessante? Da hipótese à validação</h2>
+    <p><b>1. Explore</b> → <b>2. Registre</b> (pergunta, resposta, data, fonte) → <b>3. Encaminhe</b> ao time de dados por <span class="pendente">[canal oficial]</span> → <b>4. Use o número oficial</b>.<br>
+    <span style="color:var(--muted)">Agendamentos e e-mails com PDF parecem oficiais, mas continuam sendo exploratórios.</span></p>
+  </div>
+
+  <footer><span>Genie One antes se chamava Databricks One · Genie Agents antes se chamavam Genie Spaces</span><span>Treinamento 1 · v1</span></footer>
+</div>
+</body>
+</html>

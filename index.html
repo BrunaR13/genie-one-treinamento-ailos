@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genie One · Material de apoio · Ailos</title>
+<style>
+  :root{--navy:#1B3139;--lava:#FF3621;--oat:#F9F7F4;--line:#E4E2DD;--muted:#5A6F77}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans","Inter","Segoe UI",system-ui,sans-serif;background:var(--oat);color:var(--navy)}
+  header{background:var(--navy);color:#fff;padding:56px 8vw 48px}
+  header .e{color:#FF8A75;letter-spacing:.14em;text-transform:uppercase;font-weight:700;font-size:13px;margin-bottom:12px}
+  header h1{font-size:40px;line-height:1.1}
+  header h1 span{color:#FF8A75}
+  header p{color:#C9D3D6;font-size:18px;margin-top:14px;max-width:760px}
+  .gold{margin:-26px 8vw 0;background:#fff;border-left:8px solid var(--lava);border-radius:6px;padding:20px 26px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:18px;font-weight:600;line-height:1.45}
+  main{padding:36px 8vw 60px}
+  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--lava);margin:30px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  a.card b{display:block;font-size:18px;margin-bottom:6px}
+  a.card span{color:var(--muted);font-size:15px;line-height:1.4}
+  footer{color:var(--muted);font-size:13px;padding:0 8vw 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="e">Treinamento 1 · usuários de negócio · 2h15 · perfil Consumer</div>
+  <h1>Genie One: pergunte aos dados <span>em linguagem natural</span></h1>
+  <p>Material de apoio do treinamento para usuários de negócio das cooperativas e da Central Ailos.</p>
+</header>
+<div class="gold">Regra de ouro: o Genie One ajuda a explorar e levantar hipóteses. Número para relatório, apresentação executiva ou decisão de negócio precisa ser validado por um analista de dados.</div>
+<main>
+  <h2>Para participantes</h2>
+  <div class="grid">
+    <a class="card" href="guia-de-bolso/"><b>Guia de bolso</b><span>Uma página: onde acessar, fórmula da boa pergunta, checklist e regra de ouro. Pronto para imprimir.</span></a>
+    <a class="card" href="hands-on/roteiro.html"><b>Roteiro do hands-on</b><span>As 4 missões: perguntar, conferir e refinar, com espaço para anotações.</span></a>
+    <a class="card" href="hands-on/banco-de-perguntas.html"><b>Banco de perguntas</b><span>Exemplos por tema: cadastro, crédito, cartões e inadimplência.</span></a>
+    <a class="card" href="templates/registro-de-hipotese.html"><b>Registro de hipótese</b><span>Modelo para levar uma descoberta ao time de dados.</span></a>
+  </div>
+  <h2>Para instrutores</h2>
+  <div class="grid">
+    <a class="card" href="deck/"><b>Deck do treinamento</b><span>30 slides com notas do apresentador. ← → navega, N mostra notas, P gera PDF.</span></a>
+    <a class="card" href="instrutor/guia-do-instrutor.html"><b>Guia do instrutor</b><span>Roteiro bloco a bloco, plano B e perguntas frequentes.</span></a>
+    <a class="card" href="instrutor/gabarito.html"><b>Gabarito</b><span>Respostas esperadas das missões e por que aparecem variações.</span></a>
+    <a class="card" href="instrutor/checklist-preparacao.html"><b>Checklist de preparação</b><span>Responsabilidades e pontos a confirmar com a Ailos.</span></a>
+    <a class="card" href="templates/pesquisa-satisfacao.html"><b>Pesquisa de satisfação</b><span>Perguntas sugeridas e coleta de perguntas mal respondidas.</span></a>
+  </div>
+  <h2>Para o time de dados / plataforma</h2>
+  <div class="grid">
+    <a class="card" href="ambiente/"><b>Ambiente do treinamento</b><span>Dados fictícios, SQL de criação, configuração do Genie Agent e skill /explorar-cooperados.</span></a>
+  </div>
+</main>
+<footer>Dados dos exercícios são fictícios. Genie One antes se chamava Databricks One; Genie Agents antes se chamavam Genie Spaces.</footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+id_posto,id_cooperativa,nome_posto,cidade,uf
+101,1,PA 01 - Chapecó,Chapecó,SC
+102,1,PA 02 - Blumenau,Blumenau,SC
+103,1,PA 03 - Blumenau,Blumenau,SC
+104,1,PA 04 - Chapecó,Chapecó,SC
+105,1,PA 05 - Itajaí,Itajaí,SC
+106,1,PA 06 - Joinville,Joinville,SC
+107,1,PA 07 - Joinville,Joinville,SC
+108,1,PA 08 - Joinville,Joinville,SC
+109,1,PA 09 - Chapecó,Chapecó,SC
+110,2,PA 01 - Blumenau,Blumenau,SC
+111,2,PA 02 - Chapecó,Chapecó,SC
+112,2,PA 03 - Chapecó,Chapecó,SC
+113,2,PA 04 - Lages,Lages,SC
+114,2,PA 05 - Blumenau,Blumenau,SC
+115,2,PA 06 - Lages,Lages,SC
+116,2,PA 07 - Brusque,Brusque,SC
+117,3,PA 01 - Curitiba,Curitiba,PR
+118,3,PA 02 - Curitiba,Curitiba,PR
+119,3,PA 03 - Curitiba,Curitiba,PR
+120,3,PA 04 - Ponta Grossa,Ponta Grossa,PR
+121,3,PA 05 - Ponta Grossa,Ponta Grossa,PR
+122,4,PA 01 - Torres,Torres,RS
+123,4,PA 02 - Torres,Torres,RS
+124,4,PA 03 - Porto Alegre,Porto Alegre,RS
+125,4,PA 04 - Torres,Torres,RS
+126,4,PA 05 - Pelotas,Pelotas,RS
+127,5,PA 01 - Guarapuava,Guarapuava,PR
+128,5,PA 02 - Cascavel,Cascavel,PR
+129,5,PA 03 - Ponta Grossa,Ponta Grossa,PR
+130,5,PA 04 - Cascavel,Cascavel,PR

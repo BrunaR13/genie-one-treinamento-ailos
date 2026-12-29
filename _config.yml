@@ -1,0 +1,7 @@
+title: Genie One · Treinamento para usuários de negócio (Ailos)
+description: Material de apoio do treinamento Genie One para usuários de negócio (perfil Consumer)
+theme: jekyll-theme-primer
+lang: pt-BR
+exclude:
+  - ambiente/dados/
+  - ambiente/gerar_dados.py
