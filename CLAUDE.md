@@ -59,6 +59,21 @@ Este repositório guarda o material de apoio dos treinamentos Genie One da Ailos
 ├── versao-dados-reais/    v2 · Genie Agents reais (mesma estrutura, só o que muda)
 │   ├── instrutor/gabarito-modelo.md        (substitui o gabarito.md)
 │   └── ambiente/preparacao-genie-agents.md (substitui o ambiente fictício)
+├── treinamento-2-sql/     T2 · Genie One + SQL (analistas)
+│   ├── deck/, guia-de-bolso/ (cola do analista), labs/roteiro.md
+│   ├── instrutor/          guia, gabarito.md + gabarito.sql, checklist, proposta-criacao-controlada.md
+│   ├── ambiente/           gerar_atendimentos.py, dados/ (atendimentos + rotulados),
+│   │                       01_atendimentos_e_metric_views.sql, 02_acessos_e_sandbox.sql, dashboard-construcao.md
+│   └── templates/          pesquisa-satisfacao.md
+├── treinamento-3-avancado/ T3 · Avançado (quem constrói)
+│   ├── deck/, guia-de-bolso/ (cola do construtor), labs/roteiro.md
+│   ├── notebooks/          lab2 com erros + gabarito, lab4 AI Functions (formato .py Databricks)
+│   ├── genie-code/         instruções, skill analise-carteira, agendamentos
+│   ├── genie-agent/        curadoria.md (instruções, SQL de exemplo, benchmarks)
+│   ├── designer/           roteiro-lab5.md · governanca/ demo-governanca.md · hackathon/ kit-hackathon.md
+│   ├── instrutor/          guia, gabarito, checklist
+│   ├── ambiente/           01_base_consolidada_e_metric_view.sql, 02_acessos_e_sandbox.sql
+│   └── templates/          pesquisa-satisfacao.md
 └── ferramentas/           scripts de apoio (ver abaixo)
 ```
 
@@ -78,6 +93,7 @@ Vêm dos "Pontos a confirmar" do PDF e da v2:
 10. **Política de uso de dados** (LGPD/classificação) para citar no slide 9 da v2, e política de agendamentos.
 11. Nome do instrutor, link da pesquisa de satisfação, link do material.
 12. Ativar ou não o **GitHub Pages**.
+13. **Decisão da autora (em aberto):** tirar ou não do repositório público o `treinamento-2-sql/instrutor/proposta-criacao-controlada.md`. Ele traz a posição da Ailos ("não quer usuários criando objetos") e o texto de negociação das opções A/B/C. A alternativa é manter só uma cópia local.
 
 ## Como ajustar quando chegar informação do cliente
 
