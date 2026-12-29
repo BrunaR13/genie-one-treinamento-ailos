@@ -1,12 +1,19 @@
-# Genie One · Treinamento para usuários de negócio (Ailos)
+# Genie One · Treinamentos Ailos
 
-Material de apoio do **Treinamento 1**: público consumidor, sem SQL, 2h15, perfil **Consumer**.
+Material de apoio dos treinamentos Genie One da Ailos: **Treinamento 1** (usuários de negócio, sem SQL) e **Treinamento 2** (analistas, Genie One + SQL).
 
 > **Regra de ouro:** o Genie One ajuda a explorar e levantar hipóteses. Número para relatório, apresentação executiva ou decisão de negócio precisa ser validado por um analista de dados.
 
 > Histórico, decisões, pendências e como ajustar os materiais: ver [`CLAUDE.md`](CLAUDE.md).
 
-## Duas versões
+## Treinamentos
+
+| Treinamento | Público | Onde |
+|---|---|---|
+| **1 · Genie One** | Usuários de negócio, sem SQL · 2h15 · Consumer | raiz deste repositório (e [`versao-dados-reais/`](versao-dados-reais/README.md)) |
+| **2 · Genie One + SQL** | Analistas e usuários com SQL · 3h15 · Consumer + Databricks SQL | [`treinamento-2-sql/`](treinamento-2-sql/README.md) |
+
+## Treinamento 1 · duas versões
 
 | Versão | Quando usar | Onde |
 |---|---|---|

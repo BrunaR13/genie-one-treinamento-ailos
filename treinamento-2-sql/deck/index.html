@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinamento 2 · Genie One + SQL · Ailos</title>
+<style>
+  :root{
+    --navy:#1B3139; --navy-2:#0F2229; --lava:#FF3621; --lava-soft:#FFE3DE;
+    --oat:#F9F7F4; --oat-2:#EEEDE9; --ink:#1B3139; --muted:#5A6F77;
+    --green:#00A972; --green-soft:#DDF4EA; --amber:#FFAB00; --amber-soft:#FFF3D6;
+    --w:1280px; --h:720px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b161a;font-family:"DM Sans","Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #deck{width:var(--w);height:var(--h);position:relative;transform-origin:center center}
+  section.slide{position:absolute;inset:0;background:var(--oat);padding:64px 80px 72px;display:none;flex-direction:column;overflow:hidden;border-radius:6px}
+  section.slide.active{display:flex}
+  section.dark{background:var(--navy);color:#fff}
+  section.lava{background:var(--lava);color:#fff}
+  .eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lava);margin-bottom:14px}
+  .dark .eyebrow{color:#FF8A75}
+  .lava .eyebrow{color:#fff;opacity:.85}
+  h1{font-size:60px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+  h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin-bottom:28px}
+  h3{font-size:22px;font-weight:700;margin-bottom:8px}
+  p,li{font-size:22px;line-height:1.45}
+  .sub{font-size:24px;color:var(--muted);max-width:900px;margin-top:20px}
+  .dark .sub{color:#C9D3D6}
+  ul.b{list-style:none;display:flex;flex-direction:column;gap:14px}
+  ul.b li{padding-left:30px;position:relative}
+  ul.b li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:2px;background:var(--lava)}
+  .accent{color:var(--lava)}
+  .dark .accent{color:#FF8A75}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border-radius:10px;padding:24px 26px;border:1px solid var(--oat-2)}
+  .dark .card{background:#24414B;border-color:#2F525D}
+  .card p,.card li{font-size:19px}
+  .card.good{border-top:6px solid var(--green)}
+  .card.bad{border-top:6px solid var(--lava)}
+  .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+  .tag.good{background:var(--green-soft);color:#006B48}
+  .tag.bad{background:var(--lava-soft);color:#B3200F}
+  .golden{margin-top:auto;background:var(--navy);color:#fff;border-left:10px solid var(--lava);padding:28px 34px;border-radius:8px}
+  .golden .k{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A75;font-weight:700;margin-bottom:8px}
+  .golden p{font-size:28px;line-height:1.35;font-weight:600}
+  .bigquote{font-size:44px;line-height:1.25;font-weight:700;max-width:1050px}
+  table.t{width:100%;border-collapse:collapse;font-size:20px;background:#fff;border-radius:10px;overflow:hidden}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+  table.t td{padding:12px 16px;border-bottom:1px solid var(--oat-2);vertical-align:top}
+  table.t td:first-child{font-weight:700;white-space:nowrap}
+  .formula{display:flex;gap:10px;margin:6px 0 26px}
+  .formula div{flex:1;background:var(--navy);color:#fff;border-radius:8px;padding:16px 10px;text-align:center;font-weight:700;font-size:20px}
+  .formula div span{display:block;font-size:14px;font-weight:500;color:#C9D3D6;margin-top:4px}
+  .formula div:nth-child(odd){background:var(--lava)}
+  .formula div:nth-child(odd) span{color:#FFE3DE}
+  .q{font-style:italic;background:#fff;border:1px solid var(--oat-2);border-radius:8px;padding:14px 18px;font-size:20px;line-height:1.4}
+  .q.bad{border-left:6px solid var(--lava)}
+  .q.good{border-left:6px solid var(--green)}
+  .dark .q{background:#24414B;border-color:#2F525D;color:#fff}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:14px}
+  .steps li{list-style:none;counter-increment:s;padding-left:58px;position:relative;min-height:42px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--lava);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .agenda td{font-size:19px;padding:9px 14px}
+  .agenda tr.brk td{background:var(--oat-2);color:var(--muted)}
+  .pendente{background:var(--amber-soft);border:1px dashed var(--amber);border-radius:4px;padding:0 6px;color:#7A5200;font-weight:600}
+  .dark .pendente{background:#4A3A10;color:#FFD87A;border-color:#FFAB00}
+  .mission{display:flex;gap:14px;flex-direction:column}
+  .mission .row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+  .mission .lbl{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding-top:16px}
+  .timer{position:absolute;top:58px;right:80px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;padding:8px 16px;border-radius:30px}
+  .dark .timer{background:var(--lava)}
+  .footer{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted);letter-spacing:.04em}
+  .dark .footer,.lava .footer{color:#9FB2B8}
+  .lava .footer{color:#FFE3DE}
+  .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--lava);transition:width .25s}
+  .dark .bar{background:#FF8A75}
+  .code{font-family:"DM Mono",ui-monospace,Menlo,monospace;background:#0F2229;color:#E6EDF0;border-radius:8px;padding:18px 22px;font-size:17px;line-height:1.45;white-space:pre;overflow:hidden}
+  aside.notes{display:none}
+  #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#111;color:#eee;font-size:17px;line-height:1.5;padding:16px 26px;border-top:3px solid var(--lava);display:none;z-index:10}
+  #notes.on{display:block}
+  #notes b{color:#FF8A75}
+  #help{position:fixed;right:14px;bottom:10px;color:#6c858c;font-size:12px;z-index:5}
+  .two-col-q{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .center{justify-content:center}
+  .small{font-size:18px;color:var(--muted)}
+  .dark .small{color:#9FB2B8}
+  .check li{font-size:24px}
+  .check li b{color:var(--lava)}
+  .chip{display:inline-block;background:var(--navy);color:#fff;border-radius:30px;padding:6px 16px;font-size:18px;font-weight:600;margin:4px 6px 4px 0}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .flow .card{position:relative}
+  .flow .n{font-size:46px;font-weight:800;color:var(--lava);line-height:1}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    #deck{transform:none!important;width:auto;height:auto}
+    section.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border-radius:0}
+    #notes,#help,.bar{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<!-- 1 Capa -->
+<section class="slide dark">
+  <div class="eyebrow">Treinamento 2 · Analistas e usuários com SQL · 3h15</div>
+  <h1>Genie One + SQL:<br><span class="accent">explorar, entender e validar</span></h1>
+  <p class="sub">Como os dados estão organizados, como escrever e conferir consultas, e como validar o que o Genie One responde.</p>
+  <div style="margin-top:auto;display:flex;gap:40px">
+    <div><div class="small">Público</div><p>Analistas das cooperativas e da Central</p></div>
+    <div><div class="small">Acesso</div><p>Consumer + Databricks SQL</p></div>
+    <div><div class="small">Instrutor(a)</div><p><span class="pendente">[nome]</span></p></div>
+  </div>
+  <aside class="notes">Boas-vindas. Pedir que todos abram o workspace e o SQL Editor e confirmem que enxergam o catálogo "treinamento". Problemas de acesso: monitor resolve já.</aside>
+</section>
+
+<!-- 2 Papel do analista -->
+<section class="slide lava center">
+  <div class="eyebrow">Por que este treinamento</div>
+  <p class="bigquote">No Treinamento 1, combinamos: número do Genie One é <u>exploratório</u> e precisa ser validado por um analista.</p>
+  <p class="bigquote" style="margin-top:22px;font-weight:500">Esse analista é <b>você</b>. Hoje é sobre <b>como validar bem</b>.</p>
+  <aside class="notes">Conectar com o Treinamento 1: os usuários de negócio vão trazer hipóteses. Este público confere. Por isso a leitura crítica do SQL gerado é o fio condutor do dia.</aside>
+</section>
+
+<!-- 3 Objetivo -->
+<section class="slide">
+  <div class="eyebrow">Abertura</div>
+  <h2>Ao final de hoje, você vai saber…</h2>
+  <ol class="steps">
+    <li><p>Encontrar e entender os dados no <b>Catalog Explorer</b>: tabelas, colunas, chaves, data de referência.</p></li>
+    <li><p>Escrever consultas no <b>SQL Editor</b>, com apoio do <b>Assistant</b>.</p></li>
+    <li><p>Usar <b>AI Functions</b> para classificar e extrair informação de texto, com cuidado de custo.</p></li>
+    <li><p>Consultar <b>Metric Views</b> e montar visualizações; explorar um <b>dashboard AI/BI</b>.</p></li>
+    <li><p>Ler o <b>SQL gerado pelo Genie One</b> e encontrar onde ele pode divergir.</p></li>
+  </ol>
+  <aside class="notes">Deixar claro o que NÃO é: não é curso de SQL do zero, e a criação de dashboards e Genie Agents é demonstração (salvo se a opção B/C estiver aprovada).</aside>
+</section>
+
+<!-- 4 Agenda -->
+<section class="slide">
+  <div class="eyebrow">Agenda · 3h15</div>
+  <h2>Como vamos usar o tempo</h2>
+  <table class="t agenda">
+    <tr><th>Horário</th><th>Bloco</th><th>Formato</th></tr>
+    <tr><td>0:00</td><td>Tour das interfaces: Catalog Explorer, SQL Editor + Assistant, Metric Views, Alertas, Genie One</td><td>Demo</td></tr>
+    <tr><td>0:30</td><td>Lab 1 · Entendendo a estrutura dos dados</td><td>Hands-on</td></tr>
+    <tr><td>1:10</td><td>Lab 2 · AI Functions em consultas SQL</td><td>Hands-on</td></tr>
+    <tr class="brk"><td>1:45</td><td>Intervalo</td><td>10 min</td></tr>
+    <tr><td>1:55</td><td>Lab 3 · Análises e visualizações: Metric Views e dashboards AI/BI</td><td>Hands-on + demo</td></tr>
+    <tr><td>2:40</td><td>Lab 4 · Do Genie One ao SQL</td><td>Hands-on</td></tr>
+    <tr><td>3:10</td><td>Fechamento</td><td>5 min</td></tr>
+  </table>
+  <aside class="notes">Dados de todos os labs são fictícios (os mesmos do Treinamento 1, mais textos de atendimento).</aside>
+</section>
+
+<!-- 5 Seção tour -->
+<section class="slide dark center">
+  <div class="eyebrow">0:00 – 0:30 · Demo</div>
+  <h1>Tour das <span class="accent">interfaces</span></h1>
+</section>
+
+<!-- 6 Tour -->
+<section class="slide">
+  <div class="eyebrow">Tour das interfaces</div>
+  <h2>Cinco lugares que você vai usar</h2>
+  <div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:14px">
+    <div class="card"><h3>Catalog Explorer</h3><p>Onde estão os dados: catálogo → schema → tabela. Descrições, colunas, permissões.</p></div>
+    <div class="card"><h3>SQL Editor + Assistant</h3><p>Escrever, explicar e corrigir consultas com apoio de IA.</p></div>
+    <div class="card"><h3>Metric Views</h3><p>Métrica definida <b>uma vez</b> e reutilizada por todos.</p></div>
+    <div class="card"><h3>Alertas</h3><p>Avisam quando o resultado de uma consulta cruza um limite.</p></div>
+    <div class="card"><h3>Genie One</h3><p>Ponto de partida em linguagem natural. Resposta exploratória.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px;border-left:8px solid var(--amber)"><p><b>Alerta de demonstração:</b> "avise se a inadimplência do último fechamento passar de 4%". Hoje ela está em 4,04%, então ele dispara.</p></div>
+  <aside class="notes">Demo rápida de cada interface (5 min cada). Catalog: abrir treinamento.genie_one_ficticio. SQL Editor: rodar uma consulta e pedir ao Assistant para explicá-la. Metric View: abrir mv_credito e mostrar o YAML. Alerta: mostrar o alerta já criado pelo instrutor (consulta no gabarito.sql). Genie One: relembrar a regra de ouro do T1.</aside>
+</section>
+
+<!-- 7 Fluxo -->
+<section class="slide">
+  <div class="eyebrow">O fio condutor do dia</div>
+  <h2>Explorar → entender → validar → <span class="accent">métrica oficial</span></h2>
+  <div class="flow">
+    <div class="card"><div class="n">1</div><h3>Explorar</h3><p>Genie One levanta a hipótese.</p></div>
+    <div class="card"><div class="n">2</div><h3>Entender</h3><p>Catalog Explorer: quais tabelas, colunas e regras.</p></div>
+    <div class="card"><div class="n">3</div><h3>Consultar e validar</h3><p>SQL Editor: reproduzir e conferir.</p></div>
+    <div class="card"><div class="n">4</div><h3>Métrica oficial</h3><p>Metric View: uma definição para todos.</p></div>
+  </div>
+  <aside class="notes">Este fluxo volta no fechamento. Cada lab cobre uma etapa: Lab 1 = 2 e 3; Lab 3 = 4; Lab 4 = o ciclo completo.</aside>
+</section>
+
+<!-- 8 Seção Lab 1 -->
+<section class="slide dark center">
+  <div class="eyebrow">0:30 – 1:10 · 40 min</div>
+  <h1>Lab 1 · Entendendo a<br><span class="accent">estrutura dos dados</span></h1>
+</section>
+
+<!-- 9 Lab1 A -->
+<section class="slide">
+  <div class="eyebrow">Lab 1 · Parte A · Navegar e entender</div>
+  <div class="timer">15 min</div>
+  <h2>O mapa dos dados</h2>
+  <div class="grid2">
+    <div>
+      <p class="small" style="margin-bottom:10px">treinamento.genie_one_ficticio</p>
+      <div class="code">cooperativas ──< postos_atendimento
+     │                  │
+     └────< cooperados >┘
+        ┌──────┼──────────┐
+     cartoes  atendimentos  posicao_credito_mensal
+                            (1 linha por contrato
+                             por fechamento)</div>
+    </div>
+    <ol class="steps" style="gap:10px">
+      <li><p style="font-size:19px">Localize as 6 tabelas no Catalog Explorer.</p></li>
+      <li><p style="font-size:19px">Leia as descrições de tabelas e colunas.</p></li>
+      <li><p style="font-size:19px">Identifique as chaves: <b>id_cooperado</b>, <b>id_cooperativa</b>, <b>id_contrato</b>.</p></li>
+      <li><p style="font-size:19px">Abra a amostra e os detalhes de <b>posicao_credito_mensal</b>. Qual a chave primária?</p></li>
+    </ol>
+  </div>
+  <aside class="notes">Resposta do item 4: (data_referencia, id_contrato). Isso já antecipa a discussão de foto mensal. Mostrar a aba de permissões e a linhagem.</aside>
+</section>
+
+<!-- 10 Conceitos -->
+<section class="slide">
+  <div class="eyebrow">Lab 1 · Parte A · Discussão</div>
+  <h2>Três conceitos que evitam erros</h2>
+  <div class="grid3">
+    <div class="card"><h3>Fato × dimensão</h3><p><b>Fato</b>: eventos e medidas (posição de crédito, cartões).<br><b>Dimensão</b>: quem/onde (cooperativas, postos).</p></div>
+    <div class="card"><h3>Data de referência</h3><p>Crédito é uma <b>foto mensal</b>. "Atual" = último fechamento (30/11/2026), não hoje.</p></div>
+    <div class="card"><h3>Histórico × foto atual</h3><p>cooperados guarda admissão e desligamento: dá para reconstruir o passado. <b>situacao_cadastral</b> é só a foto de hoje.</p></div>
+  </div>
+  <aside class="notes">Pergunta à turma: "se eu filtrar situacao_cadastral = 'Ativo', consigo saber quantos eram ativos em março?" Não: precisa das datas. Isso volta na consulta 5 e no Lab 3.</aside>
+</section>
+
+<!-- 11 Lab1 B -->
+<section class="slide">
+  <div class="eyebrow">Lab 1 · Parte B · SQL Editor</div>
+  <div class="timer">25 min</div>
+  <h2>Cinco consultas progressivas</h2>
+  <table class="t">
+    <tr><th>#</th><th>Conceito</th><th>Pergunta (as 4 do Treinamento 1, agora em SQL)</th></tr>
+    <tr><td>1</td><td>SELECT + filtros</td><td>Admitidos de 01/08 a 31/12/2026 na Cooperativa Vale Verde</td></tr>
+    <tr><td>2</td><td>GROUP BY</td><td>Admissões por mês e por cooperativa em 2026</td></tr>
+    <tr><td>3</td><td>JOIN</td><td>Admitidos nos últimos 90 dias com cartão ativo</td></tr>
+    <tr><td>4</td><td>Percentuais</td><td>% de inadimplentes por cooperativa no último fechamento</td></tr>
+    <tr><td>5</td><td>Série temporal</td><td>Cooperados ativos no fim de cada mês, em 2026</td></tr>
+  </table>
+  <aside class="notes">Gabarito: 1) 218 linhas; 2) 60 linhas, total 1.653; 3) 383 / 162 / 42,3%; 4) Campos Gerais 5,88% … Litoral Sul 3,20%; 5) 9.422 → 10.424. Na 3, cuidado com duplicidade (2 cartões). Na 5, quem não terminar recebe o esqueleto do roteiro.</aside>
+</section>
+
+<!-- 12 Assistant -->
+<section class="slide">
+  <div class="eyebrow">Lab 1 · Parte B · Assistant</div>
+  <h2>Use o Assistant em cada passo</h2>
+  <div class="grid3">
+    <div class="card"><h3>Explicar</h3><div class="q" style="font-size:18px">Explique esta consulta linha a linha.</div></div>
+    <div class="card"><h3>Sugerir</h3><div class="q" style="font-size:18px">Altere para mostrar o resultado por cooperativa, em percentual.</div></div>
+    <div class="card"><h3>Corrigir</h3><div class="q" style="font-size:18px">Esta consulta deu erro. O que está errado?</div></div>
+  </div>
+  <div class="card bad" style="margin-top:24px"><span class="tag bad">Mesmo cuidado do Genie One</span><p>O Assistant <b>sugere</b>; quem confere é você. Rode, leia o resultado e confira filtros, JOINs e datas.</p></div>
+  <aside class="notes">Demo: escrever a consulta 3 com um JOIN "ingênuo" (COUNT(*)) e pedir ao Assistant para explicar por que o número parece alto.</aside>
+</section>
+
+<!-- 13 Seção Lab 2 -->
+<section class="slide dark center">
+  <div class="eyebrow">1:10 – 1:45 · 35 min</div>
+  <h1>Lab 2 · <span class="accent">AI Functions</span><br>em consultas SQL</h1>
+</section>
+
+<!-- 14 AI Functions -->
+<section class="slide">
+  <div class="eyebrow">Lab 2 · AI Functions</div>
+  <h2>IA direto no SQL, para dados em texto</h2>
+  <div class="grid2">
+    <div>
+      <ul class="b">
+        <li><p><b>ai_classify</b>: escolhe um rótulo de uma lista (motivo do atendimento).</p></li>
+        <li><p><b>ai_extract</b>: extrai campos de texto livre (produto, valor, data).</p></li>
+        <li><p>Também existem: resumir, sentimento, mascarar dados pessoais, traduzir.</p></li>
+      </ul>
+      <p class="small" style="margin-top:18px">Faz sentido quando a informação está <b>em texto</b> e não em colunas.</p>
+    </div>
+    <div class="code">SELECT texto_atendimento,
+  ai_classify(texto_atendimento,
+    '["Cartão","Crédito","Conta corrente",
+      "PIX","Atendimento"]',
+    map('version','2.0')
+  ):response[0]::STRING AS motivo_ia
+FROM atendimentos
+LIMIT 20;</div>
+  </div>
+  <aside class="notes">Tabela: atendimentos (400 textos fictícios, jul–dez/2026). A coluna motivo_registrado é o que o atendente marcou; ~15% está genérico ou errado de propósito. Se o warehouse recusar map('version','2.0'), usar a assinatura clássica (gabarito.sql).</aside>
+</section>
+
+<!-- 15 Lab2 exercícios -->
+<section class="slide">
+  <div class="eyebrow">Lab 2 · Exercícios</div>
+  <div class="timer">25 min</div>
+  <h2>Classificar, conferir e extrair</h2>
+  <div class="grid2">
+    <ol class="steps" style="gap:10px">
+      <li><p style="font-size:19px">Olhe 10 linhas de <b>atendimentos</b>.</p></li>
+      <li><p style="font-size:19px">Classifique o motivo com <b>ai_classify</b> (LIMIT 20).</p></li>
+      <li><p style="font-size:19px">Compare com <b>motivo_registrado</b> na tabela já classificada. Onde discordam?</p></li>
+      <li><p style="font-size:19px">Extraia produto, valor e data com <b>ai_extract</b> (LIMIT 10).</p></li>
+    </ol>
+    <div class="card bad">
+      <span class="tag bad">Boas práticas</span>
+      <ul class="b">
+        <li><p>Teste com <b>LIMIT</b> antes: cada linha é uma chamada de IA (custo e tempo).</p></li>
+        <li><p><b>Confira uma amostra</b> do resultado.</p></li>
+        <li><p>Resultado de IA <b>não é dado oficial</b> sem validação.</p></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">A tabela atendimentos_classificados foi gerada uma vez pelo instrutor (400 linhas), para a turma não rodar IA em tudo. No item 3, muitos "Outros" do atendente viram uma categoria concreta pela IA: bom exemplo de valor. Mas há casos em que a IA erra também: conferir.</aside>
+</section>
+
+<!-- 16 Intervalo -->
+<section class="slide dark center">
+  <div class="eyebrow">1:45 – 1:55</div>
+  <h1>Intervalo · <span class="accent">10 min</span></h1>
+</section>
+
+<!-- 17 Seção Lab 3 -->
+<section class="slide dark center">
+  <div class="eyebrow">1:55 – 2:40 · 45 min</div>
+  <h1>Lab 3 · Metric Views<br><span class="accent">e dashboards AI/BI</span></h1>
+</section>
+
+<!-- 18 Metric Views -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Parte A · Metric Views</div>
+  <h2>A métrica definida <span class="accent">uma vez</span></h2>
+  <div class="grid2">
+    <div>
+      <ul class="b">
+        <li><p>Dimensões (por onde cortar) e medidas (o que calcular) num só lugar.</p></li>
+        <li><p>Medidas lidas com <b>MEASURE()</b>.</p></li>
+        <li><p>Dashboards, Genie e SQL usam a <b>mesma definição</b>.</p></li>
+      </ul>
+      <div class="golden" style="padding:18px 24px;margin-top:22px"><div class="k">Mensagem-chave</div><p style="font-size:21px">A Metric View é a fonte preferencial para métricas de negócio.</p></div>
+    </div>
+    <div class="code">SELECT cooperativa,
+  MEASURE(tomadores)     AS tomadores,
+  MEASURE(inadimplentes) AS inad,
+  MEASURE(pct_inadimplencia) AS pct
+FROM mv_credito
+WHERE data_referencia
+      = DATE'2026-11-30'
+GROUP BY ALL
+ORDER BY pct DESC;</div>
+  </div>
+  <aside class="notes">Mostrar o YAML de mv_credito no Catalog Explorer: a definição de inadimplente (atraso > 90) está escrita uma única vez. Duas Metric Views: mv_cooperados (foto atual do cadastro) e mv_credito (foto mensal da carteira).</aside>
+</section>
+
+<!-- 19 Lab3 A exercício -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Parte A · Exercício</div>
+  <div class="timer">20 min</div>
+  <h2>Os números batem? <span class="accent">Por quê?</span></h2>
+  <ol class="steps" style="gap:12px">
+    <li><p>Refaça as consultas 1, 2 e 4 do Lab 1 usando <b>mv_cooperados</b> e <b>mv_credito</b>. Compare.</p></li>
+    <li><p>Tente a consulta 5 (ativos no fim de cada mês) na <b>mv_cooperados</b>. Dá? Por quê?</p></li>
+    <li><p>Rode <span class="q" style="display:inline-block;padding:2px 10px;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:17px">SELECT MEASURE(saldo_devedor) FROM mv_credito</span> sem filtro. O número faz sentido?</p></li>
+  </ol>
+  <aside class="notes">1) Batem, se a consulta 4 do Lab 1 usou tomadores como denominador; quem usou ativos vai ver 1,2% × 3,7%: ótima discussão de definição. 2) Não dá: mv_cooperados é foto atual (só tem "ativos hoje"); série histórica exige reconstrução por datas. 3) R$ 437,75 mi = soma de 12 fechamentos; o correto (30/11) é R$ 44,75 mi. Saldo é semiaditivo: sempre filtrar data_referencia.</aside>
+</section>
+
+<!-- 20 Lab3 B -->
+<section class="slide">
+  <div class="eyebrow">Lab 3 · Parte B · Visualizações e dashboards</div>
+  <div class="timer">25 min</div>
+  <h2>Do resultado ao gráfico</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · No SQL Editor</h3><p>A partir do resultado, crie uma visualização: <b>barras</b> por cooperativa e <b>linha</b> da evolução mensal.</p></div>
+    <div class="card"><h3>2 · Dashboard publicado</h3><p>Abra <b>Indicadores de Cooperados (Treinamento)</b>: filtros, clique nos gráficos, pergunte ao Genie a partir do dashboard.</p></div>
+    <div class="card"><h3>3 · Demo do instrutor</h3><p>Como o dashboard é construído: datasets, widgets, filtros e publicação.</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">Criação de dashboard pelos participantes: <span class="pendente">[opção A: só demo · opção B/C: sandbox]</span></p>
+  <aside class="notes">Roteiro da demo em ambiente/dashboard-construcao.md. Se a opção B foi aprovada, os participantes criam um dashboard simples na pasta /Workspace/Shared/Treinamento-WS2, sem compartilhar.</aside>
+</section>
+
+<!-- 21 Seção Lab 4 -->
+<section class="slide dark center">
+  <div class="eyebrow">2:40 – 3:10 · 30 min</div>
+  <h1>Lab 4 · Do Genie One<br><span class="accent">ao SQL</span></h1>
+  <p class="sub">O usuário de negócio levanta a hipótese; o analista confere.</p>
+</section>
+
+<!-- 22 Lab4 passos -->
+<section class="slide">
+  <div class="eyebrow">Lab 4 · Hands-on</div>
+  <div class="timer">30 min</div>
+  <h2>Feche o ciclo</h2>
+  <ol class="steps" style="gap:12px">
+    <li><p>No Genie One, pergunte: <span class="q" style="display:inline-block;padding:2px 10px">Qual o percentual de cooperados inadimplentes?</span></p></li>
+    <li><p>Abra o <b>SQL gerado</b>: quais tabelas, filtros, período e definição?</p></li>
+    <li><p>Rode a mesma lógica no SQL Editor e compare com a <b>mv_credito</b> ou com o Lab 1.</p></li>
+    <li><p>Encontre a <b>divergência proposital</b> preparada pelo instrutor e explique a diferença.</p></li>
+    <li><p>Demo: <b>por dentro de um Genie Agent</b>.</p></li>
+  </ol>
+  <aside class="notes">Pergunte no agent "Cooperados (sem curadoria)" e no "Cooperados (Treinamento)". O primeiro tende a esquecer a data de referência ou contar contratos. Se o Genie acertar "de primeira", usar as divergências fixas D1–D3 do gabarito.sql como "SQL gerado".</aside>
+</section>
+
+<!-- 23 Checklist analista -->
+<section class="slide">
+  <div class="eyebrow">Lab 4 · Checklist do analista</div>
+  <h2>Para validar uma resposta do Genie One</h2>
+  <ol class="steps check">
+    <li><p>As <b>tabelas</b> usadas são as corretas e as oficiais?</p></li>
+    <li><p><b>Filtros e período</b> batem com a pergunta? (data de referência!)</p></li>
+    <li><p>A <b>definição de negócio</b> é a oficial, ou a da Metric View?</p></li>
+    <li><p>Há <b>duplicidade</b> por causa de JOIN?</p></li>
+    <li><p>O resultado <b>confere</b> com uma fonte já validada?</p></li>
+  </ol>
+  <aside class="notes">Esse checklist está no guia de bolso do analista. Pedir que usem em toda hipótese vinda do Treinamento 1.</aside>
+</section>
+
+<!-- 24 Divergências reveladas -->
+<section class="slide">
+  <div class="eyebrow">Lab 4 · As divergências</div>
+  <h2>Mesma pergunta, <span class="accent">números diferentes</span></h2>
+  <table class="t">
+    <tr><th>SQL</th><th>Resultado</th><th>O que aconteceu</th><th>Item do checklist</th></tr>
+    <tr><td>Correto (30/11, por cooperado)</td><td><b>4,04%</b></td><td>146 de 3.615 tomadores</td><td>—</td></tr>
+    <tr><td>Sem data de referência</td><td>12,01%</td><td>Conta quem atrasou em <b>qualquer</b> dos 12 meses</td><td>2 · período</td></tr>
+    <tr><td>Contando contratos</td><td>3,40%</td><td>A pergunta era sobre cooperados</td><td>3 · definição</td></tr>
+    <tr><td>Cartão ativo com JOIN</td><td>6.279 × 5.489</td><td>Cooperado com 2 cartões conta 2 vezes</td><td>4 · duplicidade</td></tr>
+  </table>
+  <aside class="notes">Mostrar este slide só DEPOIS que a turma tentar encontrar as divergências. Consultas em instrutor/gabarito.sql (D1, D2, D3).</aside>
+</section>
+
+<!-- 25 Por dentro do agent -->
+<section class="slide">
+  <div class="eyebrow">Lab 4 · Demo · Por dentro de um Genie Agent</div>
+  <h2>Por que a curadoria muda a resposta</h2>
+  <div class="grid3">
+    <div class="card"><h3>Instruções</h3><p>"Atual = último fechamento." "Sempre informe a data de referência."</p></div>
+    <div class="card"><h3>Definições</h3><p>Inadimplente = atraso &gt; 90 dias, por cooperado, sobre tomadores.</p></div>
+    <div class="card"><h3>Exemplos de SQL</h3><p>Consultas validadas que o Genie usa como referência. Benchmarks medem a acurácia.</p></div>
+  </div>
+  <p class="sub" style="margin-top:30px">Comparar: agent <b>sem curadoria</b> × agent <b>Cooperados (Treinamento)</b>. Quem entende isso sabe <b>pedir melhorias</b> ao time de dados com precisão.</p>
+  <aside class="notes">Abrir as configurações do agent "Cooperados (Treinamento)" (instruções em ../ambiente/genie-agent-configuracao.md). Opção B/C: os participantes criam um Genie Agent simples no sandbox.</aside>
+</section>
+
+<!-- 26 Fechamento fluxo -->
+<section class="slide">
+  <div class="eyebrow">Fechamento · 5 min</div>
+  <h2>O ciclo completo</h2>
+  <div class="flow">
+    <div class="card"><div class="n">1</div><h3>Explorar</h3><p>Genie One</p></div>
+    <div class="card"><div class="n">2</div><h3>Entender</h3><p>Catalog Explorer</p></div>
+    <div class="card"><div class="n">3</div><h3>Consultar e validar</h3><p>SQL Editor + checklist</p></div>
+    <div class="card"><div class="n">4</div><h3>Métrica oficial</h3><p>Metric View</p></div>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card"><h3>Próximos passos</h3><p>Use o checklist do analista em cada hipótese do Treinamento 1. Guia de bolso no material.</p></div>
+    <div class="card"><h3>Suporte</h3><p>Canal: <span class="pendente">[canal de suporte]</span> · Pesquisa: <span class="pendente">[link]</span></p></div>
+  </div>
+</section>
+
+<!-- 27 Regra -->
+<section class="slide lava center">
+  <div class="eyebrow">Para levar</div>
+  <p class="bigquote">O Genie One é o <u>ponto de partida</u>.</p>
+  <p class="bigquote" style="margin-top:22px;font-weight:500">O número oficial vem de uma consulta <b>conferida</b> ou da <b>Metric View</b>.</p>
+</section>
+
+</div></div>
+<div id="notes"></div>
+<div id="help">← → navegar · N notas · F tela cheia · P imprimir</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('section.slide')];
+  const notes=document.getElementById('notes');
+  const deck=document.getElementById('deck');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  slides.forEach((s,k)=>{
+    const f=document.createElement('div');f.className='footer';
+    f.innerHTML='<span>Treinamento 2 · Genie One + SQL · Ailos</span><span>'+(k+1)+' / '+slides.length+'</span>';
+    s.appendChild(f);
+    const b=document.createElement('div');b.className='bar';b.style.width=((k+1)/slides.length*100)+'%';s.appendChild(b);
+  });
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    const a=slides[i].querySelector('aside.notes');
+    notes.innerHTML='<b>Notas · slide '+(i+1)+'</b><br>'+(a?a.innerHTML:'<i>sem notas</i>');
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function fit(){
+    const sc=Math.min(window.innerWidth/1280,(window.innerHeight-(notes.classList.contains('on')?notes.offsetHeight:0))/720)*0.97;
+    deck.style.transform='scale('+sc+')';
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');fit()}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='p'||e.key==='P'){window.print()}
+  });
+  document.getElementById('stage').addEventListener('click',e=>{show(e.clientX>window.innerWidth/2?i+1:i-1)});
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)show(n)});
+  show(i);fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cola do analista · Genie One + SQL · Ailos</title>
+<style>
+  :root{--navy:#1B3139;--lava:#FF3621;--oat:#F9F7F4;--line:#E4E2DD;--muted:#5A6F77;--green:#00A972;--amber:#FFAB00}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans","Inter","Segoe UI",system-ui,sans-serif;color:var(--navy);background:#e9e7e2}
+  .page{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:11mm 12mm 8mm;display:flex;flex-direction:column;gap:4mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--lava);padding-bottom:4mm}
+  header h1{font-size:25px;line-height:1.1}
+  header h1 span{color:var(--lava)}
+  header .meta{font-size:11px;color:var(--muted);text-align:right}
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lava);margin-bottom:2.5mm}
+  p,li,td{font-size:11.8px;line-height:1.4}
+  .golden{background:var(--navy);color:#fff;border-left:7px solid var(--lava);padding:4mm 5mm;border-radius:4px}
+  .golden h2{color:#FF8A75}
+  .golden p{font-size:14.5px;font-weight:600;line-height:1.4}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5mm}
+  .box{border:1px solid var(--line);border-radius:5px;padding:3.2mm 4mm}
+  .formula{display:flex;gap:1.5mm;margin-bottom:3mm}
+  .formula div{flex:1;text-align:center;background:var(--navy);color:#fff;border-radius:3px;padding:2mm 1mm;font-weight:700;font-size:11px}
+  .formula div:nth-child(odd){background:var(--lava)}
+  .formula div small{display:block;font-weight:500;font-size:9.5px;opacity:.85}
+  .ex{background:var(--oat);border-left:4px solid var(--green);padding:2.5mm 3mm;font-size:11.5px;font-style:italic;border-radius:2px}
+  ol,ul{padding-left:5mm;display:flex;flex-direction:column;gap:.8mm}
+  table{width:100%;border-collapse:collapse}
+  td{padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:1.6mm 2mm;background:var(--oat)}
+  .good th{color:#006B48}.bad th{color:#B3200F}
+  .pendente{background:#FFF3D6;border:1px dashed var(--amber);border-radius:3px;padding:0 3px;color:#7A5200;font-weight:600}
+  .vs td:first-child{color:#B3200F;width:38%}
+  .vs td:last-child{color:#006B48}
+  pre{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:10px;line-height:1.38;background:#0F2229;color:#E6EDF0;border-radius:4px;padding:2.5mm 3mm;white-space:pre;overflow:hidden;margin-top:1.5mm}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:10.8px;background:var(--oat);padding:0 2px;border-radius:2px}
+  footer{margin-top:auto;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2.5mm}
+  .print{position:fixed;right:16px;top:16px;background:var(--lava);color:#fff;border:0;border-radius:4px;padding:10px 16px;font-weight:700;cursor:pointer}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .page{margin:0;box-shadow:none}
+    .print{display:none}
+  }
+</style>
+</head>
+<body>
+<button class="print" onclick="window.print()">Imprimir / salvar PDF</button>
+<div class="page">
+  <header>
+    <h1>Cola do analista · <span>Genie One + SQL</span><br><small style="font-size:15px;font-weight:500">Explorar, entender, validar</small></h1>
+    <div class="meta">Ailos · Treinamento 2<br>Consumer + Databricks SQL</div>
+  </header>
+
+  <div class="golden">
+    <h2>Seu papel</h2>
+    <p>O Genie One é o ponto de partida. O número oficial vem de uma consulta conferida ou da Metric View.</p>
+  </div>
+
+  <div class="box">
+    <h2>O fluxo</h2>
+    <div class="formula">
+      <div>1 · EXPLORAR<small>Genie One</small></div>
+      <div>2 · ENTENDER<small>Catalog Explorer</small></div>
+      <div>3 · VALIDAR<small>SQL Editor</small></div>
+      <div>4 · OFICIAL<small>Metric View</small></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>Checklist do analista</h2>
+      <ol>
+        <li>As <b>tabelas</b> são as corretas e as oficiais?</li>
+        <li><b>Filtros e período</b> batem com a pergunta? Data de referência?</li>
+        <li>A <b>definição</b> é a oficial (ou a da Metric View)?</li>
+        <li>Há <b>duplicidade</b> por causa de JOIN?</li>
+        <li>O resultado <b>confere</b> com uma fonte validada?</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>Antes de confiar no número</h2>
+      <ul>
+        <li><b>Foto mensal</b> (crédito): "atual" = último fechamento, não hoje.</li>
+        <li><b>Semiaditivo</b>: nunca some saldos de fechamentos diferentes.</li>
+        <li><b>Foto atual × histórico</b>: <code>situacao_cadastral</code> é só hoje; o passado sai das datas.</li>
+        <li><b>Grão</b>: a pergunta é por cooperado ou por contrato/cartão?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>Padrões de SQL</h2>
+      <p>Último fechamento + por cooperado (use <code>MAX(data_referencia)</code>)</p>
+<pre>WITH pc AS (
+  SELECT id_cooperado, MAX(dias_atraso) atraso
+  FROM posicao_credito_mensal
+  WHERE data_referencia = DATE'2026-11-30'
+  GROUP BY id_cooperado)
+SELECT COUNT_IF(atraso > 90)/COUNT(*) FROM pc;</pre>
+      <p style="margin-top:2mm">JOIN sem duplicar: <code>COUNT(DISTINCT p.id_cooperado)</code></p>
+      <p>Por mês: <code>date_trunc('MONTH', data)</code> + <code>GROUP BY ALL</code></p>
+    </div>
+    <div class="box">
+      <h2>Metric Views</h2>
+<pre>SELECT cooperativa,
+  MEASURE(pct_inadimplencia) AS pct
+FROM mv_credito
+WHERE data_referencia = DATE'2026-11-30'
+GROUP BY ALL;</pre>
+      <ul style="margin-top:2mm">
+        <li>Medidas só com <code>MEASURE()</code>; filtre <b>dimensões</b> no WHERE.</li>
+        <li>Fonte preferencial para métrica de negócio: definição única.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>AI Functions</h2>
+<pre>ai_classify(texto, '["Cartão","Crédito","PIX"]',
+            map('version','2.0')):response[0]::STRING
+ai_extract(texto, '{"produto":{"type":"string"},"valor":{"type":"number"}}',
+           map('version','2.0')):response:valor::DOUBLE</pre>
+    <p style="margin-top:2mm"><b>Sempre LIMIT</b> antes (cada linha é uma chamada de IA) · <b>confira uma amostra</b> · resultado de IA não é dado oficial sem validação.</p>
+  </div>
+
+  <p style="font-size:11px"><b>Suporte:</b> <span class="pendente">[canal de suporte]</span>. Ao reportar um problema do Genie One, envie: pergunta, agent, SQL gerado, resultado esperado e o item do checklist que falhou.</p>
+
+  <footer><span>Dados do treinamento: treinamento.genie_one_ficticio (fictícios)</span><span>Treinamento 2 · v1</span></footer>
+</div>
+</body>
+</html>

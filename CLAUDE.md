@@ -1,6 +1,9 @@
 # CLAUDE.md: contexto e histórico do projeto
 
-Este repositório guarda o **material de apoio do Treinamento 1 de Genie One** para usuários de negócio da Ailos (perfil Consumer, sem SQL, 2h15). Use este arquivo para retomar o trabalho e ajustar os materiais quando chegarem as informações do cliente.
+Este repositório guarda o material de apoio dos treinamentos Genie One da Ailos:
+
+- **Treinamento 1**: usuários de negócio, perfil Consumer, sem SQL, 2h15. Fica na raiz, com a v2 em `versao-dados-reais/`.
+- **Treinamento 2**: analistas, Genie One + SQL, Consumer + Databricks SQL access, 3h15. Fica em `treinamento-2-sql/`. Use este arquivo para retomar o trabalho e ajustar os materiais quando chegarem as informações do cliente.
 
 > ⚠️ **O repositório é PÚBLICO.** Nunca suba nomes reais de tabelas ou Genie Agents internos, números da Ailos, o gabarito preenchido da v2, nomes de pessoas do cliente ou qualquer dado de cooperado. Informação real vai numa **cópia interna** (Drive/SharePoint) ou em notas locais fora do repositório.
 
@@ -8,7 +11,8 @@ Este repositório guarda o **material de apoio do Treinamento 1 de Genie One** p
 
 ## Origem
 
-- A base é o PDF **"Plano de Treinamento — Genie One para Usuários de Negócio (Ailos)"**, que fica fora do repositório, na pasta local `Treinamentos/`. Ele define a agenda, os blocos, as 4 missões, a regra de ouro, a preparação e os pontos a confirmar.
+- **T2:** a base é o PDF **"Plano de Treinamento — GenieSQL"** (Genie One + SQL para usuários intermediários), também em `Treinamentos/`. Ele tem a agenda, os labs, o checklist do analista, os acessos, as opções A/B/C de criação e os pontos a confirmar.
+- **T1:** a base é o PDF **"Plano de Treinamento — Genie One para Usuários de Negócio (Ailos)"**, que fica fora do repositório, na pasta local `Treinamentos/`. Ele define a agenda, os blocos, as 4 missões, a regra de ouro, a preparação e os pontos a confirmar.
 - A seção "Materiais de apoio" do PDF pedia: deck, guia de bolso, roteiro do hands-on e banco de perguntas. Também foi criado o que a seção "Preparação" do PDF implicava: ambiente fictício, configuração do Genie Agent, skill, gabarito, checklist e templates.
 - Contexto: encerramento do projeto de anonimização e da migração do Denodo para o Databricks. Nomes novos: Databricks One virou **Genie One**; Genie Spaces viraram **Genie Agents**.
 
@@ -20,6 +24,7 @@ Este repositório guarda o **material de apoio do Treinamento 1 de Genie One** p
 | 2026-12-29 | Repositório tornado **público** a pedido da autora. GitHub Pages ainda **não** foi ativado. |
 | 2026-12-29 | **v2 (dados reais, rascunho)** criada em `versao-dados-reais/`, para o caso de o hands-on usar os Genie Agents já existentes no ambiente da Ailos. Contém só os materiais que mudam. |
 | 2026-12-29 | Este `CLAUDE.md` e a pasta `ferramentas/` criados para guardar o histórico e os scripts. |
+| 2026-12-29 | **Treinamento 2** criado em `treinamento-2-sql/`: deck (27 slides), roteiro dos 4 labs, cola do analista, guia do instrutor, gabarito (md + sql), checklist, proposta A/B/C, pesquisa e ambiente (atendimentos fictícios, 2 Metric Views, dashboard, acessos/sandbox). |
 
 ## Decisões tomadas (e por quê)
 
@@ -106,6 +111,44 @@ Para listar todos de novo: `grep -rnoE '\[[^]]*(Genie Agent|Cooperativa X|oficia
 - **Dados fictícios / gabarito (v1)**: se regenerar os dados com outra semente, rode `python3 -I ferramentas/calcular_gabarito.py ambiente/dados` (e `..._extras.py`) e atualize `instrutor/gabarito.md`, as notas das missões no deck e os slides 11/17.
 - **SQL**: `01_criar_tabelas.sql` e `02_consultas_gabarito.sql` **ainda não foram executados num workspace**. Os números do gabarito vêm do cálculo em Python sobre os CSVs. Rode e compare antes da primeira turma.
 
+---
+
+## Treinamento 2 · Genie One + SQL (`treinamento-2-sql/`)
+
+### Decisões
+- **Mesmo repositório e mesmos dados fictícios do T1**: o PDF reaproveita as 4 perguntas do T1 em SQL. O T2 só acrescenta objetos ao schema `treinamento.genie_one_ficticio`.
+- **Dado novo**: `atendimentos`, com 400 textos fictícios (jul a dez/2026) para o Lab 2. A coluna `motivo_registrado` tem ~15% de ruído de propósito ("Outros" ou errado), para comparar com a `ai_classify`. A tabela `atendimentos_classificados` é gerada **uma vez pelo instrutor**, para a turma não rodar IA nas 400 linhas.
+- **Metric Views**:
+  - `mv_cooperados` é a **foto atual**: não calcula ativos no fim de meses passados. Isso é proposital, para a discussão do Lab 3.
+  - `mv_credito` é a **foto mensal**. O saldo é semiaditivo: sem filtrar `data_referencia` dá R$ 437,75 mi em vez de R$ 44,75 mi. Também proposital.
+  - Os nomes das medidas e dimensões estão em snake_case (sem acento nem espaço), para facilitar o SQL.
+- **Divergências do Lab 4**:
+  - D1, sem data de referência: 12,01%;
+  - D2, contando contratos: 3,40%;
+  - D3, JOIN com cartões: 6.279 em vez de 5.489;
+  - o correto é 4,04%.
+  - Para provocar ao vivo, usa-se um Genie Agent **"Cooperados (sem curadoria)"**. Como a resposta não é determinística, o plano B é mostrar as consultas fixas do `gabarito.sql`.
+- **AI Functions** na sintaxe com `map('version','2.0')`, com a assinatura clássica documentada como plano B.
+- **Dashboard**: há um roteiro de construção (`ambiente/dashboard-construcao.md`), mas **não** um `.lvdash.json`, porque ainda não houve um workspace para testar.
+- **Alerta**: a consulta usa as tabelas base, não a Metric View, porque não está confirmado que uma Metric View aceita subconsulta no `WHERE`.
+- **Opção A (só demonstração)** é o padrão nos materiais. B e C aparecem nas notas e no guia do instrutor como variação; a agenda não muda.
+
+### Pendências com o cliente (T2)
+1. Como garantir a restrição de criação para quem receber Databricks SQL access (o entitlement permite criar).
+2. Opção A, B ou C para a parte de criação.
+3. Schema de treinamento com dados fictícios e grupo temporário `treinamento-ws2`.
+4. Se as AI Functions podem ser usadas no warehouse do treinamento.
+5. Quais Metric Views e dashboards oficiais já existem para usar como exemplo.
+6. Canal de suporte; formato, participantes e datas das turmas.
+
+### Campos a preencher (T2)
+`[nome]` (deck slide 1) · `[warehouse do treinamento]` (roteiro) · `[opção A: só demo · opção B/C: sandbox]` (deck slide 20) · `[canal de suporte]` e `[link]` (deck slide 26, cola do analista).
+
+### Validações (T2)
+- `01_atendimentos_e_metric_views.sql`, `02_acessos_e_sandbox.sql` e `instrutor/gabarito.sql` **ainda não foram executados**. Os números vêm de `ferramentas/calcular_gabarito_t2.py`.
+- Cola do analista: ≈ 291 mm, ou seja, pouca folga no A4. Os blocos `<pre>` não podem estourar a largura; confira com `scrollWidth > clientWidth`.
+- Se mudar uma definição (inadimplente, ativo), alinhe: YAML das Metric Views, `gabarito.sql`, `gabarito.md`, notas do deck, roteiro e as instruções do Genie Agent do T1.
+
 ## Ferramentas
 
 | Script | Para quê |
@@ -114,6 +157,8 @@ Para listar todos de novo: `grep -rnoE '\[[^]]*(Genie Agent|Cooperativa X|oficia
 | `ferramentas/calcular_gabarito.py` | Missões 1–4 a partir dos CSVs |
 | `ferramentas/calcular_gabarito_extras.py` | Demo, desafios extras e números auxiliares |
 | `ferramentas/gerar_deck_v2.py` | Deck v2 a partir do v1 (substituições exatas; sobrescreve o v2) |
+| `ferramentas/calcular_gabarito_t2.py` | Números do gabarito do Treinamento 2 (Lab 1, Lab 3, divergências do Lab 4) |
+| `treinamento-2-sql/ambiente/gerar_atendimentos.py` | Textos fictícios de atendimento (T2, Lab 2) |
 | `ferramentas/verificar_layout.js` | Checagem de layout do deck e do guia de bolso no navegador |
 
 ## Git / GitHub
