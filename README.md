@@ -4,6 +4,8 @@ Material de apoio do **Treinamento 1**: público consumidor, sem SQL, 2h15, perf
 
 > **Regra de ouro:** o Genie One ajuda a explorar e levantar hipóteses. Número para relatório, apresentação executiva ou decisão de negócio precisa ser validado por um analista de dados.
 
+> Histórico, decisões, pendências e como ajustar os materiais: ver [`CLAUDE.md`](CLAUDE.md).
+
 ## Duas versões
 
 | Versão | Quando usar | Onde |
